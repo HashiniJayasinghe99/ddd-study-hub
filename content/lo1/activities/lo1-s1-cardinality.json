@@ -1,0 +1,16 @@
+{
+  "type": "match",
+  "instructions": "<p>Choose the cardinality of each relationship. Ask the question in <strong>both directions</strong>, e.g. “one A has how many B?” and “one B has how many A?”</p>",
+  "choices": ["1:1", "1:M", "M:N"],
+  "pairs": [
+    { "left": "A <strong>Country</strong> has one capital <strong>City</strong>; a city is the capital of only one country.", "right": "1:1", "explain": "One on each side." },
+    { "left": "A <strong>Department</strong> employs many <strong>Employees</strong>; each employee works in one department.", "right": "1:M", "explain": "Many employees, but each one works in only one department." },
+    { "left": "A <strong>Student</strong> enrols in many <strong>Courses</strong>; a course has many students.", "right": "M:N", "explain": "Many in both directions." },
+    { "left": "A <strong>Customer</strong> places many <strong>Orders</strong>; each order belongs to one customer.", "right": "1:M", "explain": "An order can't belong to two customers." },
+    { "left": "A <strong>Book</strong> can have several <strong>Authors</strong>; an author can write several books.", "right": "M:N", "explain": "Many in both directions; it needs a junction table later." },
+    { "left": "A <strong>Manager</strong> manages exactly one <strong>Department</strong>; each department has one manager.", "right": "1:1", "explain": "One on each side." },
+    { "left": "A <strong>Pilot</strong> may be assigned to many <strong>Flights</strong>; each flight has one pilot.", "right": "1:M", "explain": "One pilot per flight, many flights per pilot." },
+    { "left": "A <strong>Recipe</strong> uses many <strong>Ingredients</strong>; an ingredient is used in many recipes.", "right": "M:N", "explain": "Many in both directions. The quantity belongs to the relationship." },
+    { "left": "A <strong>Bug</strong> is assigned to one <strong>Developer</strong>; a developer works on many bugs.", "right": "1:M", "explain": "From the developer's side it is one-to-many." }
+  ]
+}

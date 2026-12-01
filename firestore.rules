@@ -1,0 +1,78 @@
+rules_version = '2';
+// Paste these into Firebase console → Firestore Database → Rules, then Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // Lecturer accounts: create a document admins/{yourUid} by hand in the console.
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+
+    function classActive(code) {
+      return code is string
+        && exists(/databases/$(db)/documents/classes/$(code))
+        && get(/databases/$(db)/documents/classes/$(code)).data.active == true;
+    }
+    function shortString(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+
+    // ---------- Class codes (enrolment) ----------
+    // Students may look up ONE code they typed (get), but never list all codes.
+    match /classes/{code} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'active', 'createdAt'])
+        && shortString(request.resource.data.name, 80)
+        && request.resource.data.active is bool;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Student profiles ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(
+             ['name', 'email', 'fullName', 'regNo', 'classCode', 'enrolledAt',
+              'totalScore', 'read', 'updatedAt'])
+        // enrolment: the class code can only be set/changed to an ACTIVE class
+        && (!('classCode' in request.resource.data)
+            || (resource != null && resource.data.get('classCode', null) == request.resource.data.classCode)
+            || classActive(request.resource.data.classCode))
+        && (!('fullName' in request.resource.data) || shortString(request.resource.data.fullName, 80))
+        && (!('regNo' in request.resource.data) || shortString(request.resource.data.regNo, 30))
+        && (!('totalScore' in request.resource.data)
+            || (request.resource.data.totalScore is number
+                && request.resource.data.totalScore >= 0
+                && request.resource.data.totalScore <= 5000));
+
+      // Lecturer can remove a student (e.g. enrolled in the wrong class).
+      allow delete: if isAdmin();
+
+      // ---------- Scores: only enrolled students can save ----------
+      match /progress/{activityId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create, update: if isOwner(uid)
+          && 'classCode' in get(/databases/$(db)/documents/users/$(uid)).data
+          && request.resource.data.keys().hasOnly(['best', 'max', 'attempts', 'last'])
+          && request.resource.data.best is number
+          && request.resource.data.max is number
+          && request.resource.data.best >= 0
+          && request.resource.data.best <= request.resource.data.max
+          && request.resource.data.max <= 100
+          && request.resource.data.attempts is int;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Lecturer page reads every student's progress in one query.
+    match /{path=**}/progress/{activityId} {
+      allow read: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+  }
+}

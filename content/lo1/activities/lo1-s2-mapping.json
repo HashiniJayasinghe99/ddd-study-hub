@@ -1,0 +1,61 @@
+{
+  "type": "mcq",
+  "instructions": "<p>Decide how each part of an ERD is mapped to tables. Underlined = primary key, italic = foreign key.</p>",
+  "shuffle": true,
+  "questions": [
+    {
+      "q": "One <strong>Department</strong> employs many <strong>Employees</strong>. Where does the foreign key go?",
+      "options": ["Dept_ID in EMPLOYEE", "Emp_ID in DEPARTMENT", "A new junction table", "In both tables"],
+      "answer": 0,
+      "explain": "In a 1:M relationship the FK goes on the <strong>many</strong> side: each employee stores the one Dept_ID it belongs to."
+    },
+    {
+      "q": "<strong>Students</strong> enrol in many <strong>Courses</strong> and courses have many students. How is this mapped?",
+      "options": ["Course_ID in STUDENT", "Student_ID in COURSE", "A junction table ENROLLMENT(Student_ID, Course_ID, …)", "Merge STUDENT and COURSE into one table"],
+      "answer": 2,
+      "explain": "M:N relationships always need a junction table whose composite PK is made of both FKs."
+    },
+    {
+      "q": "In ENROLLMENT(Student_ID, Course_ID, Grade, Enrollment_Date), what is the primary key?",
+      "options": ["Student_ID", "Course_ID", "(Student_ID, Course_ID)", "Grade"],
+      "answer": 2,
+      "explain": "The two foreign keys together form a composite primary key. Each student–course pair appears once."
+    },
+    {
+      "q": "Where does the relationship attribute <strong>Grade</strong> (a student's grade in a course) belong?",
+      "options": ["STUDENT", "COURSE", "ENROLLMENT", "A separate GRADE table with its own ID"],
+      "answer": 2,
+      "explain": "Grade describes a student <em>in a particular course</em>, so it belongs to the M:N junction table."
+    },
+    {
+      "q": "DEPENDENT is a weak entity owned by EMPLOYEE, with partial key Dependent_Name. What is DEPENDENT's primary key?",
+      "options": ["Dependent_Name", "Employee_ID", "(Employee_ID, Dependent_Name)", "A new auto-number Dependent_ID"],
+      "answer": 2,
+      "explain": "A weak entity's PK = owner's PK (also an FK) + its partial key."
+    },
+    {
+      "q": "An employee can have several phone numbers (multivalued attribute). How is it mapped?",
+      "options": ["Columns Phone1, Phone2, Phone3 in EMPLOYEE", "A comma-separated list in one column", "A new table EMPLOYEE_PHONE(Employee_ID, Phone_Number)", "Ignore it"],
+      "answer": 2,
+      "explain": "Step 6: create a separate table with the owner's PK plus the value; together they form the PK."
+    },
+    {
+      "q": "Each manager manages exactly one department and each department has exactly one manager. A good mapping is…",
+      "options": ["A junction table MANAGES", "Add Manager_ID as an FK in DEPARTMENT", "Put Dept_ID and Manager_ID in both tables", "No key is needed"],
+      "answer": 1,
+      "explain": "For 1:1, add an FK to one side, ideally the side with total participation (every department has a manager), which avoids NULLs."
+    },
+    {
+      "q": "In the ERD, STUDENT has a <em>derived</em> attribute Age (from DOB). When mapping to a table you usually…",
+      "options": ["Store Age as a column", "Store DOB and calculate Age when needed", "Create an AGE table", "Store both and update Age daily"],
+      "answer": 1,
+      "explain": "Derived attributes are normally not stored; they are calculated from stored data so they never go out of date."
+    },
+    {
+      "q": "A <strong>Composite</strong> attribute Full_Name (First, Last) is mapped as…",
+      "options": ["One column Full_Name", "Separate columns First_Name and Last_Name", "A separate NAME table", "A foreign key"],
+      "answer": 1,
+      "explain": "Only the simple component parts are stored as columns."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "selfcheck",
+  "instructions": "<p>Write the relational schema in the box using the notation <code>TABLE(PK, column, FK)</code>. Then reveal the model answer and mark your own work.</p>",
+  "scenario": "<p><strong>University Research Grant System.</strong> Design the relational schema for a system tracking research projects.</p><ul><li>Each <strong>project</strong> is managed by one <strong>principal investigator (PI)</strong>, who is an employee.</li><li>A project has several <strong>funding sources</strong> (a multivalued attribute).</li><li><strong>Researchers</strong> (employees) work on multiple projects, and their <strong>hours</strong> on each project are recorded.</li></ul>",
+  "hint": "<ul><li>Strong entities: EMPLOYEE, PROJECT.</li><li>PI is a 1:M relationship (one employee can be PI of many projects). Where does the FK go?</li><li>Works-on is M:N with an attribute.</li><li>Funding source is multivalued (step 6).</li></ul>",
+  "model": "<div class='schema'><div>EMPLOYEE(<span class='pk'>Emp_ID</span>, First_Name, Last_Name, Email)</div><div>PROJECT(<span class='pk'>Project_ID</span>, Title, Start_Date, <span class='fk'>PI_Emp_ID</span>)</div><div>PROJECT_FUNDING(<span class='pk'><span class='fk'>Project_ID</span>, Funding_Source</span>)</div><div>WORKS_ON(<span class='pk'><span class='fk'>Emp_ID</span>, <span class='fk'>Project_ID</span></span>, Hours)</div></div><ul><li><strong>PI_Emp_ID</strong> → EMPLOYEE(Emp_ID): the 1:M <em>manages</em> relationship puts the FK on the many side (PROJECT).</li><li><strong>PROJECT_FUNDING</strong>: the multivalued attribute gets its own table; PK = (Project_ID, Funding_Source).</li><li><strong>WORKS_ON</strong>: the M:N junction table; Hours is a relationship attribute; PK = (Emp_ID, Project_ID).</li></ul>",
+  "checklist": [
+    "I created EMPLOYEE and PROJECT tables, each with its own primary key.",
+    "I put the PI as a foreign key in PROJECT (not in EMPLOYEE).",
+    "I made a separate table for funding sources.",
+    "My funding table's PK is (Project_ID, Funding_Source).",
+    "I created a junction table for employees working on projects.",
+    "My junction table's PK is (Emp_ID, Project_ID) and both are foreign keys.",
+    "I placed Hours in the junction table."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "selfcheck",
+  "instructions": "<p>Normalize the table below to <strong>3NF</strong>. Work through 2NF first (partial dependencies), then 3NF (transitive dependencies). Write your final tables, then reveal the model answer.</p>",
+  "scenario": "<div class='schema'><div>EMP_PROJECT(<span class='pk'>Emp_ID, Project_ID</span>, Emp_Name, Emp_Dept, Dept_Location, Project_Name, Start_Date)</div></div><p>Assumptions: an employee belongs to one department; each department has one location; Start_Date is when the employee started on that project.</p>",
+  "hint": "<ol><li>Which attributes depend only on Emp_ID? Only on Project_ID?</li><li>After splitting, does anything in the employee table depend on a non-key attribute?</li><li>You should end up with four tables.</li></ol>",
+  "model": "<p><strong>Dependencies:</strong></p><ul><li>Emp_ID → Emp_Name, Emp_Dept <em>(partial)</em></li><li>Project_ID → Project_Name <em>(partial)</em></li><li>Emp_Dept → Dept_Location <em>(transitive, via Emp_ID → Emp_Dept)</em></li><li>(Emp_ID, Project_ID) → Start_Date <em>(full)</em></li></ul><p><strong>2NF:</strong> EMPLOYEE(Emp_ID, Emp_Name, Emp_Dept, Dept_Location), PROJECT(Project_ID, Project_Name), EMP_PROJECT(Emp_ID, Project_ID, Start_Date)</p><p><strong>3NF (final):</strong></p><div class='schema'><div>DEPARTMENT(<span class='pk'>Dept_ID</span>, Dept_Location)</div><div>EMPLOYEE(<span class='pk'>Emp_ID</span>, Emp_Name, <span class='fk'>Dept_ID</span>)</div><div>PROJECT(<span class='pk'>Project_ID</span>, Project_Name)</div><div>EMP_PROJECT(<span class='pk'><span class='fk'>Emp_ID</span>, <span class='fk'>Project_ID</span></span>, Start_Date)</div></div>",
+  "checklist": [
+    "I identified Emp_Name and Emp_Dept as partially dependent on Emp_ID.",
+    "I identified Project_Name as partially dependent on Project_ID.",
+    "I identified the transitive dependency Emp_Dept → Dept_Location.",
+    "I created a separate DEPARTMENT table holding the location.",
+    "I kept the department as a foreign key in EMPLOYEE.",
+    "I created a PROJECT table with Project_ID as its PK.",
+    "I kept Start_Date in the linking table with the composite key (Emp_ID, Project_ID).",
+    "My final answer has four tables with no repeated facts."
+  ]
+}

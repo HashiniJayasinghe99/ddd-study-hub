@@ -1,0 +1,24 @@
+{
+  "type": "mcq",
+  "instructions": "<p>12 questions drawn at random from all three LO1 sessions. Each attempt gives a different mix, so retry to practise more.</p>",
+  "shuffle": true,
+  "pick": 12,
+  "questions": [
+    { "q": "A <strong>Phone_Numbers</strong> attribute that can hold several numbers per person is…", "options": ["Composite", "Multivalued", "Derived", "Key"], "answer": 1, "explain": "Multiple values for one entity = multivalued (double oval)." },
+    { "q": "<strong>Address</strong> made up of Street, City and Zip is…", "options": ["Composite", "Multivalued", "Derived", "Simple"], "answer": 0, "explain": "It can be divided into sub-parts." },
+    { "q": "<strong>Age</strong> calculated from Date_Of_Birth is…", "options": ["Key", "Composite", "Derived", "Multivalued"], "answer": 2, "explain": "Its value is computed from other data." },
+    { "q": "A Bug Comment only identifiable within its Bug is a…", "options": ["Strong entity", "Weak entity", "Relationship", "Derived attribute"], "answer": 1, "explain": "It depends on its owner (BUG) for identification." },
+    { "q": "Authors and Books, where a book can have many authors and an author many books, is…", "options": ["1:1", "1:M", "M:N", "Not a relationship"], "answer": 2, "explain": "Many in both directions." },
+    { "q": "Products sold at many stores with a store-specific price: where does <strong>Price</strong> belong?", "options": ["PRODUCT", "STORE", "An associative entity such as INVENTORY", "Nowhere"], "answer": 2, "explain": "Price depends on the product–store combination." },
+    { "q": "In a 1:M relationship, the foreign key goes…", "options": ["On the one side", "On the many side", "In a junction table", "On both sides"], "answer": 1, "explain": "Each row on the many side stores one reference." },
+    { "q": "Which step creates a junction table?", "options": ["Mapping strong entities", "Mapping 1:1 relationships", "Mapping M:N relationships", "Mapping derived attributes"], "answer": 2, "explain": "M:N relationships need a junction table." },
+    { "q": "PK of a table mapped from a multivalued attribute EMPLOYEE.Phone is…", "options": ["Phone", "Employee_ID", "(Employee_ID, Phone)", "Phone_ID"], "answer": 2, "explain": "The owner's key + the value." },
+    { "q": "Weak entity DEPENDENT (partial key Dep_Name) of EMPLOYEE maps to…", "options": ["DEPENDENT(Dep_Name, Age)", "DEPENDENT(Emp_ID, Dep_Name, Age) with PK (Emp_ID, Dep_Name)", "EMPLOYEE(Emp_ID, Dep_Name)", "A junction table"], "answer": 1, "explain": "Owner PK + partial key form the composite PK." },
+    { "q": "Which is a <strong>1NF</strong> rule?", "options": ["No transitive dependencies", "Every cell holds an atomic value", "Every determinant is a candidate key", "No partial dependencies"], "answer": 1, "explain": "1NF = atomic values, with no repeating groups." },
+    { "q": "2NF removes…", "options": ["Repeating groups", "Partial dependencies", "Transitive dependencies", "Foreign keys"], "answer": 1, "explain": "Non-key attributes must depend on the whole composite key." },
+    { "q": "3NF removes…", "options": ["Repeating groups", "Partial dependencies", "Transitive dependencies", "Primary keys"], "answer": 2, "explain": "Non-key attributes must depend on nothing but the key." },
+    { "q": "ORDERS(Order_ID, Shipper_ID, Shipper_Name). Shipper_Name is…", "options": ["Fully dependent on Order_ID", "Transitively dependent on Order_ID", "Partially dependent", "A candidate key"], "answer": 1, "explain": "Order_ID → Shipper_ID → Shipper_Name." },
+    { "q": "Deleting the last employee of a department also loses the department's data. This is a…", "options": ["Delete anomaly", "Insert anomaly", "Update anomaly", "Normal form"], "answer": 0, "explain": "Removing one fact unintentionally removes another." },
+    { "q": "The correct order of design activities in LO1 is…", "options": ["Normalize → ERD → Map", "ERD → Map to tables → Normalize", "Map → Normalize → ERD", "ERD → Normalize → Map"], "answer": 1, "explain": "Model the problem, map it to tables, then refine the tables with normalization." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "bucket",
+  "instructions": "<p>These attributes come from two entities: a <strong>Car</strong> and a university <strong>Course</strong>. Drag each attribute into the group that best describes its type (or tap an attribute, then tap a group).</p><p><em>Each attribute goes in its single best-fitting group.</em></p>",
+  "buckets": ["Key", "Simple", "Composite", "Multivalued", "Derived"],
+  "items": [
+    { "text": "Car: Vehicle Identification Number", "bucket": "Key", "explain": "Unique for every car, so it identifies the entity." },
+    { "text": "Car: Owner’s Name (first, middle initial, last)", "bucket": "Composite", "explain": "It can be split into First Name, Middle Initial and Last Name." },
+    { "text": "Car: Model", "bucket": "Simple", "explain": "A single indivisible value." },
+    { "text": "Car: Colour (can be more than one)", "bucket": "Multivalued", "explain": "One car can have several colours." },
+    { "text": "Car: Age of Car", "bucket": "Derived", "explain": "Calculated as current year minus year of manufacture." },
+    { "text": "Course: Course Code (e.g. CIS1002)", "bucket": "Key", "explain": "The single unique code that identifies a course." },
+    { "text": "Course: Scheduled Time (day of week + time slot)", "bucket": "Composite", "explain": "It breaks down into Day of the week and Time Slot." },
+    { "text": "Course: Course Name", "bucket": "Simple", "explain": "One full, single name such as “Programming”." },
+    { "text": "Course: Meeting Days & Times (several per semester)", "bucket": "Multivalued", "explain": "A course can meet at multiple distinct days/times." },
+    { "text": "Course: Number of Enrolled Students", "bucket": "Derived", "explain": "Calculated by counting the students enrolled, so it is not stored." },
+    { "text": "Course: Maximum Enrollment", "bucket": "Simple", "explain": "A fixed, single number. It is stored (not calculated), so it is not derived." }
+  ]
+}

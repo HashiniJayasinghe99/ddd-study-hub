@@ -1,0 +1,73 @@
+{
+  "title": "Database Design & Development",
+  "tagline": "Read each lesson, practise with interactive activities, and earn points as you master relational database design.",
+  "los": [
+    {
+      "id": "lo1",
+      "code": "LO1",
+      "title": "Design a relational database system",
+      "summary": "Use an appropriate design tool to design a relational database system for a substantial problem: ER modelling, mapping to tables, and normalization.",
+      "available": true,
+      "sessions": [
+        {
+          "id": "lo1-s1",
+          "title": "Database Concepts & ER Modelling",
+          "summary": "Entities, attributes, relationships, cardinality and Entity Relationship Diagrams.",
+          "file": "content/lo1/s1.html",
+          "activities": [
+            { "id": "lo1-s1-terms", "title": "Key database terms", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s1-terms.json" },
+            { "id": "lo1-s1-attributes", "title": "Classify the attributes: Car & Course", "type": "bucket", "points": 10, "file": "content/lo1/activities/lo1-s1-attributes.json" },
+            { "id": "lo1-s1-cardinality", "title": "Name that cardinality", "type": "match", "points": 10, "file": "content/lo1/activities/lo1-s1-cardinality.json" },
+            { "id": "lo1-s1-erd-bugs", "title": "ERD practice: Software Bug Tracking", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s1-erd-bugs.json" }
+          ]
+        },
+        {
+          "id": "lo1-s2",
+          "title": "Mapping ER Diagrams to Relational Schema",
+          "summary": "The six-step process for turning an ERD into tables with primary and foreign keys.",
+          "file": "content/lo1/s2.html",
+          "activities": [
+            { "id": "lo1-s2-steps", "title": "Order the six mapping steps", "type": "order", "points": 5, "file": "content/lo1/activities/lo1-s2-steps.json" },
+            { "id": "lo1-s2-mapping", "title": "Where does the key go?", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s2-mapping.json" },
+            { "id": "lo1-s2-grant", "title": "Schema practice: University Research Grants", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s2-grant.json" }
+          ]
+        },
+        {
+          "id": "lo1-s3",
+          "title": "Normalization (1NF, 2NF, 3NF)",
+          "summary": "Remove redundancy and anomalies by eliminating repeating groups, partial and transitive dependencies.",
+          "file": "content/lo1/s3.html",
+          "activities": [
+            { "id": "lo1-s3-concepts", "title": "Normal forms quiz", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s3-concepts.json" },
+            { "id": "lo1-s3-dependencies", "title": "Spot the dependency", "type": "spot", "points": 10, "file": "content/lo1/activities/lo1-s3-dependencies.json" },
+            { "id": "lo1-s3-normalize", "title": "Normalize EMP_PROJECT to 3NF", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s3-normalize.json" }
+          ]
+        }
+      ],
+      "final": [
+        { "id": "lo1-final", "title": "LO1 final quiz", "type": "mcq", "points": 20, "file": "content/lo1/activities/lo1-final.json" }
+      ]
+    },
+    {
+      "id": "lo2", "code": "LO2", "available": false,
+      "title": "Develop a relational database system",
+      "summary": "Build a fully functional relational database with SQL Server: DDL, DML, queries, joins, constraints and security."
+    },
+    {
+      "id": "lo3", "code": "LO3", "available": false,
+      "title": "Test the system",
+      "summary": "Test the system against user and system requirements: testing types, test cases and best practices."
+    },
+    {
+      "id": "lo4", "code": "LO4", "available": false,
+      "title": "Produce documentation",
+      "summary": "Produce technical and user documentation, flowcharts and Data Flow Diagrams."
+    }
+  ],
+  "badges": [
+    { "id": "reader", "lo": "lo1", "rule": "all-read", "icon": "📚", "name": "Bookworm", "desc": "Read all three LO1 lessons" },
+    { "id": "er", "lo": "lo1", "rule": "activity-full", "activity": "lo1-s1-attributes", "icon": "🧩", "name": "Attribute Ace", "desc": "Full marks on the attribute classifier" },
+    { "id": "norm", "lo": "lo1", "rule": "activity-full", "activity": "lo1-s3-dependencies", "icon": "🧹", "name": "Normalization Ninja", "desc": "Full marks on Spot the dependency" },
+    { "id": "lo1", "lo": "lo1", "rule": "lo-complete", "threshold": 80, "icon": "🏛️", "name": "ER Architect", "desc": "Score 80% or more across LO1" }
+  ]
+}

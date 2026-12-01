@@ -1,0 +1,67 @@
+{
+  "type": "mcq",
+  "instructions": "<p>Choose the best answer for each question, then press <strong>Check answers</strong>. You can retry as many times as you like; your best score is kept.</p>",
+  "shuffle": true,
+  "questions": [
+    {
+      "q": "Which of these is the best definition of a <strong>database</strong>?",
+      "options": ["A spreadsheet saved on a shared drive", "An organised collection of data stored and accessed electronically", "A program used to draw diagrams", "Any file that contains text"],
+      "answer": 1,
+      "explain": "A database is an organised collection of data stored and accessed electronically, bringing structure, reliability and accessibility."
+    },
+    {
+      "q": "In a university system, <em>Student</em>, <em>Course</em> and <em>Lecturer</em> are examples of…",
+      "options": ["Attributes", "Keys", "Entities", "Relationships"],
+      "answer": 2,
+      "explain": "Entities are real-world things with an independent existence that we store data about."
+    },
+    {
+      "q": "<em>Email</em> and <em>Date_Of_Birth</em> of a student are…",
+      "options": ["Entities", "Attributes", "Relationships", "Tables"],
+      "answer": 1,
+      "explain": "Attributes are properties that describe an entity."
+    },
+    {
+      "q": "“Student <em>enrols in</em> Course” describes a…",
+      "options": ["Relationship", "Key", "Derived attribute", "Weak entity"],
+      "answer": 0,
+      "explain": "A relationship is an association between two or more entities, usually a verb in the scenario."
+    },
+    {
+      "q": "What is the purpose of a <strong>key</strong> such as Student_ID?",
+      "options": ["To encrypt the record", "To sort the records alphabetically", "To uniquely identify each record", "To link to a file on disk"],
+      "answer": 2,
+      "explain": "A key uniquely identifies each record; no two students share a Student_ID."
+    },
+    {
+      "q": "Which is <strong>NOT</strong> one of the main reasons for using a database?",
+      "options": ["Support multi-user access", "Maintain consistency", "Ensure security", "Make data harder to retrieve"],
+      "answer": 3,
+      "explain": "Databases make data faster to retrieve, consistent, multi-user and secure."
+    },
+    {
+      "q": "In Chen notation, a <strong>diamond</strong> represents…",
+      "options": ["An entity", "A relationship", "An attribute", "A primary key"],
+      "answer": 1,
+      "explain": "Rectangles are entities, diamonds are relationships, ovals are attributes."
+    },
+    {
+      "q": "A DEPENDENT can only be identified together with the EMPLOYEE it belongs to. DEPENDENT is a…",
+      "options": ["Strong entity", "Derived attribute", "Weak entity", "Composite attribute"],
+      "answer": 2,
+      "explain": "A weak entity relies on its identifying owner for its key. It is drawn as a double rectangle and linked by an identifying relationship (double diamond)."
+    },
+    {
+      "q": "What does an <strong>ERD</strong> show?",
+      "options": ["The SQL code for each table", "Entities, their attributes and how they are related", "The physical hard disk layout", "The user interface screens"],
+      "answer": 1,
+      "explain": "An ERD is a high-level conceptual model of entities, attributes and relationships."
+    },
+    {
+      "q": "An oval drawn with a <strong>dashed</strong> outline represents…",
+      "options": ["A multivalued attribute", "A key attribute", "A derived attribute", "A weak entity"],
+      "answer": 2,
+      "explain": "Dashed oval = derived (calculated), double oval = multivalued, underlined = key."
+    }
+  ]
+}

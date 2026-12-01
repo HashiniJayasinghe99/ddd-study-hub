@@ -1,0 +1,122 @@
+<span class="lo-tag">LO1 · Session 2</span>
+<h1>Mapping ER Diagrams to a Relational Schema</h1>
+<p class="lead">An ERD is a picture. A database needs <em>tables</em>. In this session you learn a systematic six-step process to turn any ERD into a relational schema with correct primary and foreign keys.</p>
+
+<div class="callout">
+  <strong>By the end of this session you can:</strong>
+  <ul>
+    <li>Explain what a relational schema is and read schema notation.</li>
+    <li>Apply the six mapping steps to strong entities, weak entities, 1:1, 1:M and M:N relationships, and multivalued attributes.</li>
+    <li>Place foreign keys correctly and identify composite primary keys.</li>
+  </ul>
+</div>
+
+<h2>What is a relational schema?</h2>
+<p>A <strong>relational schema</strong> defines how data is organised into <strong>tables</strong> (also called <em>relations</em>). For each table it lists the <strong>columns</strong> (attributes) and the <strong>key constraints</strong> that protect data integrity and link tables together.</p>
+<table>
+  <thead><tr><th><span class="pk">Student_ID</span></th><th>Name</th><th>Email</th></tr></thead>
+  <tbody>
+    <tr><td>101</td><td>Alice Johnson</td><td>alice@school.edu</td></tr>
+    <tr><td>102</td><td>Bob Smith</td><td>bob@school.edu</td></tr>
+  </tbody>
+</table>
+<h3>Vocabulary</h3>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Relation / table</strong></td><td>A set of rows with the same columns.</td></tr>
+    <tr><td><strong>Tuple / row</strong></td><td>One record, e.g. the row for student 101.</td></tr>
+    <tr><td><strong>Primary key (PK)</strong></td><td>Column(s) that uniquely identify each row. Never NULL, never duplicated.</td></tr>
+    <tr><td><strong>Foreign key (FK)</strong></td><td>A column that refers to the primary key of another table, creating the link between them.</td></tr>
+    <tr><td><strong>Composite key</strong></td><td>A primary key made of two or more columns, e.g. (Student_ID, Course_ID).</td></tr>
+    <tr><td><strong>Candidate key</strong></td><td>Any column set that <em>could</em> be the primary key (e.g. Student_ID or Email). One is chosen as PK.</td></tr>
+  </tbody>
+</table>
+<h3>Schema notation used on this site</h3>
+<div class="schema"><div>STUDENT(<span class="pk">Student_ID</span>, Name, Email, <span class="fk">Dept_ID</span>)</div></div>
+<p><span class="pk">Underlined</span> = primary key &nbsp;·&nbsp; <span class="fk">italic blue</span> = foreign key.</p>
+
+<h2>The six-step mapping process</h2>
+<table>
+  <thead><tr><th>Step</th><th>ER element</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Regular (strong) entity</td><td>Create a table. Its key attribute becomes the PK.</td></tr>
+    <tr><td>2</td><td>Weak entity</td><td>Create a table that includes the owner’s PK as an FK. PK = owner PK + partial key.</td></tr>
+    <tr><td>3</td><td>Binary 1:1 relationship</td><td>Put an FK in one of the two tables (prefer the side with total participation).</td></tr>
+    <tr><td>4</td><td>Binary 1:M relationship</td><td>Put the FK on the <strong>“many”</strong> side.</td></tr>
+    <tr><td>5</td><td>Binary M:N relationship</td><td>Create a new <strong>junction table</strong> with both PKs as FKs; together they form a composite PK.</td></tr>
+    <tr><td>6</td><td>Multivalued attribute</td><td>Create a new table: owner PK (FK) + the value. Both form the PK.</td></tr>
+  </tbody>
+</table>
+
+<h2>Step 1: Regular entities</h2>
+<p>Each strong entity becomes a table. Simple attributes become columns. For a <strong>composite</strong> attribute, store only its parts (e.g. <code>First_Name</code>, <code>Last_Name</code>). <strong>Derived</strong> attributes such as Age are usually <em>not</em> stored, because they are calculated when needed.</p>
+<div class="schema"><div>STUDENT(<span class="pk">Student_ID</span>, First_Name, Last_Name, DOB)</div></div>
+
+<h2>Step 2: Weak entities</h2>
+<p>A weak entity cannot exist without its owner. Its table takes the owner’s PK as a foreign key and combines it with the partial key to form a <strong>composite primary key</strong>.</p>
+<div class="schema">
+  <div>EMPLOYEE(<span class="pk">Employee_ID</span>, Name)</div>
+  <div>DEPENDENT(<span class="pk"><span class="fk">Employee_ID</span>, Dependent_Name</span>, Age, Relationship)</div>
+</div>
+<p>PK = (Employee_ID, Dependent_Name). Employee_ID is also an FK → EMPLOYEE.</p>
+
+<h2>Step 3: One-to-one (1:1) relationships</h2>
+<p><strong>Scenario:</strong> each manager manages exactly one department, and each department has one manager. Add the FK to <em>one</em> side. A good choice is the side where every row must participate (every department has a manager), which avoids NULLs.</p>
+<div class="schema">
+  <div>MANAGER(<span class="pk">Manager_ID</span>, Name)</div>
+  <div>DEPARTMENT(<span class="pk">Dept_ID</span>, Name, Manager_Since, <span class="fk">Manager_ID</span>)</div>
+</div>
+<div class="callout tip"><strong>Tip</strong>Relationship attributes (like <code>Manager_Since</code>) travel with the FK.</div>
+
+<h2>Step 4: One-to-many (1:M) relationships</h2>
+<p><strong>Scenario:</strong> one department employs many employees. The FK always goes on the <strong>many</strong> side. Each employee row stores the one department it belongs to.</p>
+<div class="schema">
+  <div>DEPARTMENT(<span class="pk">Dept_ID</span>, Name, Location)</div>
+  <div>EMPLOYEE(<span class="pk">Emp_ID</span>, Name, <span class="fk">Dept_ID</span>)</div>
+</div>
+<div class="callout warn"><strong>Why not the other way?</strong>If DEPARTMENT stored Emp_ID, one department row would need many employee IDs in one cell, which breaks the rule that every cell holds a single value.</div>
+
+<h2>Step 5: Many-to-many (M:N) relationships</h2>
+<p><strong>Problem:</strong> students enrol in many courses and courses have many students. Neither table can hold the FK. <strong>Solution:</strong> create a <strong>junction (bridge) table</strong>. Attributes of the relationship (Grade, Enrollment_Date) live here.</p>
+<div class="schema">
+  <div>STUDENT(<span class="pk">Student_ID</span>, Name)</div>
+  <div>COURSE(<span class="pk">Course_ID</span>, Title, Credits)</div>
+  <div>ENROLLMENT(<span class="pk"><span class="fk">Student_ID</span>, <span class="fk">Course_ID</span></span>, Grade, Enrollment_Date)</div>
+</div>
+
+<h2>Step 6: Multivalued attributes</h2>
+<p><strong>Problem:</strong> an employee can have several phone numbers. <strong>Solution:</strong> a separate table with one row per value.</p>
+<div class="schema">
+  <div>EMPLOYEE_PHONE(<span class="pk"><span class="fk">Employee_ID</span>, Phone_Number</span>, Phone_Type)</div>
+</div>
+
+<h2>Putting it together</h2>
+<p><strong>Mini case:</strong> a company has DEPARTMENTs (1:M) EMPLOYEEs. Each department has one manager (1:1, an employee). Employees have DEPENDENTs (weak). Employees work on many PROJECTs, and each project has many employees (M:N, with Hours). Employees can have several phone numbers.</p>
+<div class="schema">
+  <div>DEPARTMENT(<span class="pk">Dept_ID</span>, Dept_Name, <span class="fk">Manager_ID</span>)</div>
+  <div>EMPLOYEE(<span class="pk">Emp_ID</span>, First_Name, Last_Name, <span class="fk">Dept_ID</span>)</div>
+  <div>DEPENDENT(<span class="pk"><span class="fk">Emp_ID</span>, Dependent_Name</span>, DOB)</div>
+  <div>PROJECT(<span class="pk">Project_ID</span>, Project_Name)</div>
+  <div>WORKS_ON(<span class="pk"><span class="fk">Emp_ID</span>, <span class="fk">Project_ID</span></span>, Hours)</div>
+  <div>EMPLOYEE_PHONE(<span class="pk"><span class="fk">Emp_ID</span>, Phone_Number</span>)</div>
+</div>
+<p>Six tables: three from strong entities (DEPARTMENT, EMPLOYEE, PROJECT), one weak entity, one junction table and one multivalued-attribute table. The 1:1 and 1:M relationships added FKs instead of new tables.</p>
+
+<h2>Practice exercises</h2>
+<p>For each one, draw the tables, mark every PK and FK, and write <code>CREATE TABLE</code> statements if you can.</p>
+<ol>
+  <li><strong>Student–Course:</strong> students register in multiple courses; include enrolment data with grades and dates.</li>
+  <li><strong>Employee–Department:</strong> many employees per department and one manager per department.</li>
+  <li><strong>Library System:</strong> members borrow books; map book copies (multivalued) and M:N borrowing with due dates.</li>
+  <li><strong>University Research Grants:</strong> try the interactive self-check activity below.</li>
+  <li><strong>Car Dealership:</strong> customers buy many cars; each car is sold by one salesperson; maintenance records are a weak entity of CAR.</li>
+  <li><strong>Airline Flight Management:</strong> airplanes (model, registration number); pilots certified on many models (M:N); a flight uses one airplane and one pilot; flights and passengers are M:N with seat number and price.</li>
+</ol>
+
+<h2>Summary</h2>
+<ul>
+  <li>Follow the <strong>six steps</strong> in order: entities first, then relationships, then multivalued attributes.</li>
+  <li>1:M → FK on the many side. M:N → junction table. Weak entity and multivalued attribute → composite PK that includes the owner’s PK.</li>
+  <li><strong>Next session:</strong> normalization (1NF, 2NF, 3NF) to remove redundancy from your tables.</li>
+</ul>

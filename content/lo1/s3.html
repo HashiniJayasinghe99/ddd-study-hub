@@ -1,0 +1,142 @@
+<span class="lo-tag">LO1 · Session 3</span>
+<h1>Normalization: Organizing Data Efficiently</h1>
+<p class="lead">Your tables from Session 2 may still repeat the same facts over and over. <strong>Normalization</strong> is the systematic process that removes this redundancy, so each fact is stored once and updates stay consistent.</p>
+
+<div class="callout">
+  <strong>By the end of this session you can:</strong>
+  <ul>
+    <li>Explain why redundancy causes insert, update and delete anomalies.</li>
+    <li>Identify functional, partial and transitive dependencies.</li>
+    <li>Normalize a table to 1NF, 2NF and 3NF, and describe BCNF.</li>
+  </ul>
+</div>
+
+<h2>What is normalization?</h2>
+<p>Normalization organises data to <strong>eliminate redundancy, improve data integrity and make the database easier to maintain</strong>. It turns one wide, repetitive table into several smaller, well-structured tables linked by keys.</p>
+<div class="cards-2">
+  <div class="mini" style="border-color:var(--bad)"><h4>❌ Before</h4><p>Student names and department details repeated in many rows, storage wasted, updates easy to get wrong.</p></div>
+  <div class="mini" style="border-color:var(--good)"><h4>✅ After</h4><p>A single source of truth for each fact, minimal storage and consistent updates.</p></div>
+</div>
+
+<h2>Why normalize? The three anomalies</h2>
+<p>Look at this un-normalized table:</p>
+<table>
+  <thead><tr><th>Emp_ID</th><th>Emp_Name</th><th>Dept_ID</th><th>Dept_Name</th><th>Dept_Budget</th></tr></thead>
+  <tbody>
+    <tr><td>E1</td><td>Nimal</td><td>D10</td><td class="bad-cell">Finance</td><td class="bad-cell">500,000</td></tr>
+    <tr><td>E2</td><td>Kaushi</td><td>D10</td><td class="bad-cell">Finance</td><td class="bad-cell">500,000</td></tr>
+    <tr><td>E3</td><td>Ashan</td><td>D20</td><td>IT</td><td>800,000</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Anomaly</th><th>What goes wrong here</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Update anomaly</strong></td><td>Finance’s budget changes. We must update <em>every</em> Finance row; miss one and the data contradicts itself.</td></tr>
+    <tr><td><strong>Insert anomaly</strong></td><td>We cannot record a new department (e.g. HR) until it has at least one employee.</td></tr>
+    <tr><td><strong>Delete anomaly</strong></td><td>If Ashan leaves and we delete row E3, we lose all information about the IT department.</td></tr>
+  </tbody>
+</table>
+<p>Normalization also <strong>eliminates duplication</strong>, <strong>ensures consistency</strong>, <strong>simplifies maintenance</strong>, <strong>improves accuracy</strong> and <strong>optimises storage</strong>.</p>
+
+<h2>Functional dependency: the key idea</h2>
+<p>A <strong>functional dependency</strong> <code>A → B</code> means: if you know A, you know exactly one value of B. For example, <code>Student_ID → Student_Name</code>, because one student ID always gives the same name.</p>
+<table>
+  <thead><tr><th>Dependency type</th><th>Meaning</th><th>Breaks</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Partial</strong></td><td>A non-key attribute depends on <em>part</em> of a composite key.</td><td>2NF</td></tr>
+    <tr><td><strong>Transitive</strong></td><td>A non-key attribute depends on <em>another non-key</em> attribute (Key → X → Y).</td><td>3NF</td></tr>
+  </tbody>
+</table>
+<div class="callout tip"><strong>Memory hook</strong>Every non-key attribute must depend on “<em>the key, the whole key, and nothing but the key</em>.” “The key” is 1NF, “the whole key” is 2NF, and “nothing but the key” is 3NF.</div>
+
+<h2>First Normal Form (1NF)</h2>
+<p>A table is in 1NF when:</p>
+<ol>
+  <li>Every cell holds a single, <strong>atomic</strong> (indivisible) value, with no lists or repeating groups.</li>
+  <li>All values in a column are of the <strong>same domain / data type</strong>.</li>
+  <li>Every column name is <strong>unique</strong> within the table.</li>
+  <li>The <strong>order</strong> of rows and columns has no significance.</li>
+</ol>
+<h3>Example</h3>
+<p>❌ Violates 1NF (a list of phone numbers in one cell):</p>
+<table>
+  <thead><tr><th>Emp_ID</th><th>Name</th><th>Phone_Numbers</th></tr></thead>
+  <tbody><tr><td>E1</td><td>Nimal</td><td class="bad-cell">555-1001, 555-2002</td></tr></tbody>
+</table>
+<p>✅ In 1NF (one value per cell, with a separate row for each phone):</p>
+<table>
+  <thead><tr><th><span class="pk">Emp_ID</span></th><th><span class="pk">Phone_Number</span></th></tr></thead>
+  <tbody>
+    <tr><td>E1</td><td class="good-cell">555-1001</td></tr>
+    <tr><td>E1</td><td class="good-cell">555-2002</td></tr>
+  </tbody>
+</table>
+<div class="callout"><strong>Practical tip</strong>If you need a repeating group, move it to a separate table linked with a foreign key, exactly like Step 6 (multivalued attributes) in Session 2.</div>
+
+<h2>Second Normal Form (2NF)</h2>
+<p>A table is in 2NF when it is in 1NF <strong>and has no partial dependencies</strong>: every non-key attribute depends on the <em>whole</em> composite key.</p>
+<div class="callout warn"><strong>Note</strong>2NF only matters when the primary key is <em>composite</em>. A 1NF table with a single-column PK is automatically in 2NF.</div>
+<h3>Worked example: course enrolment</h3>
+<div class="schema"><div>ENROLLMENT(<span class="pk">Student_ID, Course_ID</span>, Student_Name, Student_Email, Grade)</div></div>
+<p><strong>Step 1: identify the partial dependency.</strong> Ask of each non-key attribute: “Does it need <em>both</em> Student_ID and Course_ID?”</p>
+<ul>
+  <li><code>Grade</code> needs both (a grade is for one student <em>in one course</em>), so it is a full dependency ✔</li>
+  <li><code>Student_Name</code> and <code>Student_Email</code> need only Student_ID, so they are partial dependencies ✘</li>
+</ul>
+<p><strong>Step 2: create a new table</strong> with the partial determinant (Student_ID) as its PK, plus everything that depends only on it.</p>
+<p><strong>Step 3: remove</strong> those attributes from the original table.</p>
+<p><strong>Step 4: final 2NF tables:</strong></p>
+<div class="schema">
+  <div>STUDENT(<span class="pk">Student_ID</span>, Student_Name, Student_Email)</div>
+  <div>ENROLLMENT(<span class="pk"><span class="fk">Student_ID</span>, Course_ID</span>, Grade)</div>
+</div>
+<p>Now a student’s name is stored once, no matter how many courses they take.</p>
+
+<h2>Third Normal Form (3NF)</h2>
+<p>A table is in 3NF when it is in 2NF <strong>and has no transitive dependencies</strong>: non-key attributes depend <em>only</em> on the primary key, not on other non-key attributes. 3NF is the level most real databases aim for.</p>
+<h3>Worked example: employee departments</h3>
+<div class="schema"><div>EMPLOYEE(<span class="pk">Employee_ID</span>, Employee_Name, Department_ID, Department_Name, Department_Budget)</div></div>
+<p><strong>Step 1: identify the transitive dependency:</strong></p>
+<div class="schema"><div>Employee_ID → Department_ID → Department_Name, Department_Budget</div></div>
+<p>Ask: “Does Department_Name describe the <em>employee</em> or the <em>department</em>?” It describes the department.</p>
+<p><strong>Step 2: create a new table</strong> with the non-key determinant (Department_ID) as its PK, plus the attributes that depend on it.</p>
+<p><strong>Step 3: remove</strong> them from EMPLOYEE, but keep Department_ID as a foreign key.</p>
+<p><strong>Step 4: final 3NF tables:</strong></p>
+<div class="schema">
+  <div>EMPLOYEE(<span class="pk">Employee_ID</span>, Employee_Name, <span class="fk">Department_ID</span>)</div>
+  <div>DEPARTMENT(<span class="pk">Department_ID</span>, Department_Name, Department_Budget)</div>
+</div>
+<p>All three anomalies from the start of this lesson are now gone.</p>
+
+<h2>Boyce-Codd Normal Form (BCNF)</h2>
+<p><strong>BCNF</strong> is a stricter version of 3NF: <em>every determinant must be a candidate key</em>. Most tables in 3NF are also in BCNF. The difference only appears in unusual cases with overlapping candidate keys, so in this module 3NF is the target.</p>
+
+<h2>Summary of the normal forms</h2>
+<table>
+  <thead><tr><th>Form</th><th>Rule</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1NF</strong></td><td>Atomic values; no repeating groups.</td><td>One value per cell; move repeating groups to a new table.</td></tr>
+    <tr><td><strong>2NF</strong></td><td>1NF + no partial dependencies.</td><td>Move attributes that depend on part of the key into a new table.</td></tr>
+    <tr><td><strong>3NF</strong></td><td>2NF + no transitive dependencies.</td><td>Move attributes that depend on a non-key attribute into a new table.</td></tr>
+    <tr><td><strong>BCNF</strong></td><td>Every determinant is a candidate key.</td><td>Decompose further (rarely needed).</td></tr>
+  </tbody>
+</table>
+
+<h2>Practice exercises</h2>
+<p>Normalize each table to 3NF. Identify functional dependencies, spot redundancy, then list the final tables with PKs and FKs.</p>
+<ol>
+  <li><code>ENROLLMENT(Student_ID, Course_ID, Student_Name, Student_Email, Course_Title, Instructor_Name, Grade)</code>: what repeats? Which attributes depend on part of the composite key?</li>
+  <li><code>EMP_PROJECT(Emp_ID, Project_ID, Emp_Name, Emp_Dept, Dept_Location, Project_Name, Start_Date)</code>: find partial <em>and</em> transitive dependencies (interactive activity below).</li>
+  <li><code>BOOK_LOAN(Book_ID, Member_ID, Book_Title, Author_Name, Author_Country, Publisher_Name, Loan_Date, Due_Date)</code>: how many tables do you need?</li>
+  <li><strong>Video Store Inventory:</strong> fix the multivalued columns (1NF) and state the new composite key.</li>
+  <li><strong>Employee Certifications:</strong> find the composite key and the partial dependencies, then split into Employees and Certifications (2NF).</li>
+  <li><strong>Order Shipping:</strong> find the transitive dependency through the shipper and create a Shippers table (3NF).</li>
+</ol>
+
+<h2>Wrapping up LO1</h2>
+<ul>
+  <li><strong>Session 1:</strong> model the problem with an ERD.</li>
+  <li><strong>Session 2:</strong> map the ERD to relational tables.</li>
+  <li><strong>Session 3:</strong> normalize the tables to 3NF.</li>
+</ul>
+<p>“A good database is not just functional; it is efficient, scalable and well-structured.” Take the <a href="#/activity/lo1-final">LO1 final quiz</a> when you are ready.</p>

@@ -1,0 +1,84 @@
+{
+  "type": "spot",
+  "instructions": "<p>For each table, click <strong>all</strong> the attributes that answer the question, then press <strong>Check answers</strong>. Underlined attributes form the primary key. A task scores only if your selection is exactly right.</p>",
+  "tasks": [
+    {
+      "text": "This video-store table stores lists like “Inception, Up, Coco” in one cell. Which column <strong>violates 1NF</strong>?",
+      "relation": "RENTAL",
+      "attributes": [
+        { "name": "Customer_ID", "key": true },
+        { "name": "Customer_Name" },
+        { "name": "Movie_Titles", "pick": true },
+        { "name": "Rental_Date" }
+      ],
+      "explain": "Movie_Titles holds several values. Fix: one row per movie, so the key becomes (Customer_ID, Movie_ID, Rental_Date) or similar."
+    },
+    {
+      "text": "Which attributes are <strong>partially dependent</strong> (depend on only part of the composite key)? Assume each course has one instructor.",
+      "relation": "ENROLLMENT",
+      "attributes": [
+        { "name": "Student_ID", "key": true },
+        { "name": "Course_ID", "key": true },
+        { "name": "Student_Name", "pick": true },
+        { "name": "Student_Email", "pick": true },
+        { "name": "Course_Title", "pick": true },
+        { "name": "Instructor_Name", "pick": true },
+        { "name": "Grade" }
+      ],
+      "explain": "Student_Name and Student_Email depend only on Student_ID; Course_Title and Instructor_Name depend only on Course_ID. Only Grade needs the whole key."
+    },
+    {
+      "text": "Which attributes are <strong>transitively dependent</strong> on the key?",
+      "relation": "EMPLOYEE",
+      "attributes": [
+        { "name": "Employee_ID", "key": true },
+        { "name": "Employee_Name" },
+        { "name": "Department_ID" },
+        { "name": "Department_Name", "pick": true },
+        { "name": "Department_Budget", "pick": true }
+      ],
+      "explain": "Employee_ID → Department_ID → Department_Name, Department_Budget. Department_ID itself depends directly on the employee and stays as an FK."
+    },
+    {
+      "text": "Which attributes depend <strong>only on Project_ID</strong>? (Start_Date is the date that employee started on that project.)",
+      "relation": "EMP_PROJECT",
+      "attributes": [
+        { "name": "Emp_ID", "key": true },
+        { "name": "Project_ID", "key": true },
+        { "name": "Emp_Name" },
+        { "name": "Emp_Dept" },
+        { "name": "Dept_Location" },
+        { "name": "Project_Name", "pick": true },
+        { "name": "Start_Date" }
+      ],
+      "explain": "Only Project_Name is a fact about the project alone. Start_Date needs both keys; Emp_Name and Emp_Dept depend on Emp_ID."
+    },
+    {
+      "text": "In the same table, which attribute depends on <strong>Emp_Dept</strong> rather than directly on the employee (a transitive dependency)?",
+      "relation": "EMP_PROJECT",
+      "attributes": [
+        { "name": "Emp_ID", "key": true },
+        { "name": "Project_ID", "key": true },
+        { "name": "Emp_Name" },
+        { "name": "Emp_Dept" },
+        { "name": "Dept_Location", "pick": true },
+        { "name": "Project_Name" },
+        { "name": "Start_Date" }
+      ],
+      "explain": "Emp_ID → Emp_Dept → Dept_Location. The location describes the department, not the employee."
+    },
+    {
+      "text": "Which attributes cause a <strong>3NF violation</strong> in this order table?",
+      "relation": "ORDERS",
+      "attributes": [
+        { "name": "Order_ID", "key": true },
+        { "name": "Order_Date" },
+        { "name": "Customer_ID" },
+        { "name": "Shipper_ID" },
+        { "name": "Shipper_Name", "pick": true },
+        { "name": "Shipper_Phone", "pick": true }
+      ],
+      "explain": "Order_ID → Shipper_ID → Shipper_Name, Shipper_Phone. Move them to SHIPPER(Shipper_ID, Shipper_Name, Shipper_Phone)."
+    }
+  ]
+}

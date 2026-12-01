@@ -1,0 +1,67 @@
+{
+  "type": "mcq",
+  "instructions": "<p>Test your understanding of normalization and the normal forms.</p>",
+  "shuffle": true,
+  "questions": [
+    {
+      "q": "What is the main goal of normalization?",
+      "options": ["Make queries longer", "Eliminate redundancy and improve data integrity", "Combine all data into one table", "Encrypt the database"],
+      "answer": 1,
+      "explain": "Normalization stores each fact once, reducing redundancy and anomalies."
+    },
+    {
+      "q": "A cell contains <code>555-1001, 555-2002</code>. Which normal form is violated?",
+      "options": ["1NF", "2NF", "3NF", "None"],
+      "answer": 0,
+      "explain": "1NF requires atomic (single) values; a list in a cell is a repeating group."
+    },
+    {
+      "q": "ENROLLMENT(<u>Student_ID, Course_ID</u>, Student_Name, Grade). Student_Name depends only on Student_ID. This is a…",
+      "options": ["Transitive dependency", "Partial dependency", "Full dependency", "Multivalued attribute"],
+      "answer": 1,
+      "explain": "Depending on <em>part</em> of a composite key is a partial dependency, which violates 2NF."
+    },
+    {
+      "q": "EMPLOYEE(<u>Emp_ID</u>, Dept_ID, Dept_Name). Emp_ID → Dept_ID → Dept_Name. This is a…",
+      "options": ["Partial dependency", "Transitive dependency", "Atomic value", "Candidate key"],
+      "answer": 1,
+      "explain": "A non-key attribute (Dept_Name) depends on another non-key attribute (Dept_ID): a transitive dependency, which violates 3NF."
+    },
+    {
+      "q": "A table is in 1NF and its primary key is a <strong>single column</strong>. Which statement is true?",
+      "options": ["It must violate 2NF", "It is automatically in 2NF", "It is automatically in 3NF", "It cannot have a foreign key"],
+      "answer": 1,
+      "explain": "Partial dependencies need a composite key, so a single-column PK cannot have them. It may still violate 3NF, though."
+    },
+    {
+      "q": "Changing a department's budget requires editing 50 rows, and one is missed. This is an…",
+      "options": ["Insert anomaly", "Update anomaly", "Delete anomaly", "Integrity constraint"],
+      "answer": 1,
+      "explain": "Update anomaly: the same fact is stored many times and the copies can disagree."
+    },
+    {
+      "q": "We cannot add a new department until it has at least one employee. This is an…",
+      "options": ["Insert anomaly", "Update anomaly", "Delete anomaly", "Transitive key"],
+      "answer": 0,
+      "explain": "Insert anomaly: some facts cannot be recorded without unrelated facts."
+    },
+    {
+      "q": "How do you fix a transitive dependency Emp_ID → Dept_ID → Dept_Name?",
+      "options": ["Delete Dept_Name", "Create DEPARTMENT(Dept_ID, Dept_Name) and keep Dept_ID in EMPLOYEE as an FK", "Make Dept_Name part of the primary key", "Store Dept_Name in a comma-separated list"],
+      "answer": 1,
+      "explain": "Move the dependent attributes into a new table keyed by the non-key determinant, and keep the determinant as an FK."
+    },
+    {
+      "q": "BCNF is…",
+      "options": ["A weaker form of 1NF", "A stricter version of 3NF where every determinant is a candidate key", "The same as 2NF", "A type of index"],
+      "answer": 1,
+      "explain": "Boyce-Codd Normal Form tightens 3NF; most 3NF tables are already in BCNF."
+    },
+    {
+      "q": "Which phrase summarises 1NF, 2NF and 3NF?",
+      "options": ["“Fast, cheap, reliable”", "“The key, the whole key, and nothing but the key”", "“Create, read, update, delete”", "“One table to rule them all”"],
+      "answer": 1,
+      "explain": "Depend on the key (1NF), the whole key (2NF), and nothing but the key (3NF)."
+    }
+  ]
+}

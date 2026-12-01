@@ -1,0 +1,205 @@
+<span class="lo-tag">LO1 · Session 1</span>
+<h1>Database Concepts &amp; Entity Relationship Modelling</h1>
+<p class="lead">Before we build any tables we need a clear picture of <em>what</em> we are storing and <em>how</em> the pieces connect. This session introduces databases and the Entity Relationship (ER) model, the design tool you will use to plan every database in this module.</p>
+
+<div class="callout">
+  <strong>By the end of this session you can:</strong>
+  <ul>
+    <li>Explain what a database is and why organisations use one.</li>
+    <li>Identify entities, attributes, relationships and keys in a scenario.</li>
+    <li>Classify attributes (simple, composite, single-valued, multivalued, derived, key).</li>
+    <li>Distinguish strong and weak entities.</li>
+    <li>Choose the correct cardinality (1:1, 1:M, M:N) and draw an ERD.</li>
+  </ul>
+</div>
+
+<h2>What is a database?</h2>
+<p>A <strong>database</strong> is an organised collection of data stored and accessed electronically. Instead of information being scattered across many files and spreadsheets, a database brings <strong>structure, reliability and accessibility</strong> to data.</p>
+<div class="cards-2">
+  <div class="mini"><h4>🎓 Student records</h4><p>Names, IDs, grades and enrolment history stored in structured tables.</p></div>
+  <div class="mini"><h4>🛒 Online shopping</h4><p>Products, inventory, customer profiles and transactions organised for fast retrieval.</p></div>
+  <div class="mini"><h4>📚 Library systems</h4><p>Books, members, loans and availability managed centrally.</p></div>
+</div>
+
+<h2>Why use databases?</h2>
+<p>Databases are the backbone of modern applications because they solve four problems that plain files cannot handle well:</p>
+<table>
+  <thead><tr><th>Benefit</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Manage data efficiently</strong></td><td>Query millions of records in milliseconds instead of scrolling through static files.</td></tr>
+    <tr><td><strong>Maintain consistency</strong></td><td>Rules and constraints keep data accurate across every insert and update.</td></tr>
+    <tr><td><strong>Support multi-user access</strong></td><td>Many people can read and change data at the same time without conflicts.</td></tr>
+    <tr><td><strong>Ensure security</strong></td><td>Authentication, authorisation and encryption protect sensitive information.</td></tr>
+  </tbody>
+</table>
+
+<h2>Key database terms</h2>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Entity</strong></td><td>A thing in the real world, with an independent existence, that we store data about.</td><td>Student, Course, Book</td></tr>
+    <tr><td><strong>Attribute</strong></td><td>A property or characteristic that describes an entity.</td><td>Student name, age, email</td></tr>
+    <tr><td><strong>Relationship</strong></td><td>An association between two or more entities.</td><td>Student <em>enrols in</em> Course</td></tr>
+    <tr><td><strong>Key</strong></td><td>One or more attributes that uniquely identify each record.</td><td>Student_ID, Course_Code</td></tr>
+  </tbody>
+</table>
+<div class="callout tip"><strong>Quick test for an entity</strong>Can you have <em>many</em> of them, and does each one need its <em>own</em> details? Then it is probably an entity. If it only describes something else (e.g. a colour), it is an attribute.</div>
+
+<h2>Entity Relationship Diagrams (ERD)</h2>
+<p>An <strong>ERD</strong> is a visual, high-level (conceptual) model showing entities, their attributes and how they connect. It bridges the gap between a real-world scenario and the database structure, so everyone can agree on the design <em>before</em> any tables are built.</p>
+<p>We use <strong>Chen notation</strong> in this module. Learn these symbols:</p>
+<figure>
+<svg class="erd" viewBox="0 0 720 345" role="img" aria-label="ER diagram symbols in Chen notation">
+  <!-- Row 1 -->
+  <rect class="shape" x="60" y="33" width="120" height="44"/>
+  <text x="120" y="60" text-anchor="middle" class="t">STUDENT</text>
+  <text x="120" y="105" text-anchor="middle" class="lbl">Entity (strong)</text>
+
+  <rect class="shape" x="300" y="33" width="120" height="44"/>
+  <rect class="shape" x="306" y="39" width="108" height="32"/>
+  <text x="360" y="60" text-anchor="middle" class="t">DEPENDENT</text>
+  <text x="360" y="105" text-anchor="middle" class="lbl">Weak entity</text>
+
+  <polygon class="shape" points="600,25 670,55 600,85 530,55"/>
+  <text x="600" y="60" text-anchor="middle" class="t">Enrols</text>
+  <text x="600" y="105" text-anchor="middle" class="lbl">Relationship</text>
+
+  <!-- Row 2 -->
+  <polygon class="shape" points="120,135 190,165 120,195 50,165"/>
+  <polygon class="shape" points="120,143 172,165 120,187 68,165"/>
+  <text x="120" y="170" text-anchor="middle" class="t">Has</text>
+  <text x="120" y="215" text-anchor="middle" class="lbl">Identifying relationship</text>
+
+  <ellipse class="shape" cx="360" cy="165" rx="60" ry="24"/>
+  <text x="360" y="170" text-anchor="middle" class="t">Name</text>
+  <text x="360" y="215" text-anchor="middle" class="lbl">Attribute</text>
+
+  <ellipse class="shape" cx="600" cy="165" rx="62" ry="24"/>
+  <text x="600" y="170" text-anchor="middle" class="t" text-decoration="underline">Student_ID</text>
+  <text x="600" y="215" text-anchor="middle" class="lbl">Key attribute (underlined)</text>
+
+  <!-- Row 3 -->
+  <ellipse class="shape" cx="120" cy="265" rx="60" ry="24"/>
+  <ellipse class="shape" cx="120" cy="265" rx="52" ry="17"/>
+  <text x="120" y="270" text-anchor="middle" class="t">Phone</text>
+  <text x="120" y="320" text-anchor="middle" class="lbl">Multivalued attribute</text>
+
+  <ellipse class="shape dashed" cx="360" cy="265" rx="60" ry="24"/>
+  <text x="360" y="270" text-anchor="middle" class="t">Age</text>
+  <text x="360" y="320" text-anchor="middle" class="lbl">Derived attribute</text>
+
+  <line class="ln" x1="575" y1="262" x2="555" y2="280"/>
+  <line class="ln" x1="625" y1="262" x2="645" y2="280"/>
+  <ellipse class="shape" cx="600" cy="245" rx="48" ry="18"/>
+  <text x="600" y="250" text-anchor="middle" class="t">Address</text>
+  <ellipse class="shape" cx="545" cy="292" rx="40" ry="15"/>
+  <text x="545" y="297" text-anchor="middle" class="t sm">Street</text>
+  <ellipse class="shape" cx="655" cy="292" rx="40" ry="15"/>
+  <text x="655" y="297" text-anchor="middle" class="t sm">City</text>
+  <text x="600" y="330" text-anchor="middle" class="lbl">Composite attribute</text>
+</svg>
+<figcaption>Chen notation symbols used in this module.</figcaption>
+</figure>
+
+<h2>Strong and weak entities</h2>
+<div class="cards-2">
+  <div class="mini"><h4>Strong (regular) entity</h4><p>Has its own primary key and can be identified on its own. Drawn as a single rectangle. <br><em>e.g. EMPLOYEE (Employee_ID)</em></p></div>
+  <div class="mini"><h4>Weak entity</h4><p>Cannot be uniquely identified by its own attributes. It depends on a parent (the <strong>identifying owner</strong>). Drawn as a double rectangle. <br><em>e.g. DEPENDENT of an EMPLOYEE</em></p></div>
+</div>
+<p>A weak entity has a <strong>partial key</strong> (underlined with a dashed line), such as <code>Dependent_Name</code>. Two employees could both have a dependent called “Amal”, so the name alone is not unique. It only becomes unique when combined with the owner’s key: <code>(Employee_ID, Dependent_Name)</code>.</p>
+<p>The relationship that links a weak entity to its owner is the <strong>identifying relationship</strong>, drawn as a double diamond.</p>
+<div class="callout"><strong>Another example</strong>In a bug tracker, a <em>Bug Comment</em> numbered 1, 2, 3… only makes sense inside a specific <em>Bug</em>. Comment #1 of Bug 501 and Comment #1 of Bug 502 are different, so BUG_COMMENT is a weak entity owned by BUG.</div>
+
+<h2>Attribute types</h2>
+<table>
+  <thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Simple</strong></td><td>Cannot be broken down further.</td><td>Age, Model</td></tr>
+    <tr><td><strong>Composite</strong></td><td>Can be divided into smaller sub-parts.</td><td>Address → Street, City, Zip</td></tr>
+    <tr><td><strong>Single-valued</strong></td><td>Holds only one value for a particular entity.</td><td>Date_Of_Birth</td></tr>
+    <tr><td><strong>Multivalued</strong></td><td>Can hold several values for one entity.</td><td>Phone_Numbers</td></tr>
+    <tr><td><strong>Derived</strong></td><td>Calculated from other stored values, so not stored itself.</td><td>Age (from Date_Of_Birth and today’s date)</td></tr>
+    <tr><td><strong>Key</strong></td><td>Uniquely identifies each entity instance (primary key).</td><td>Student_ID</td></tr>
+  </tbody>
+</table>
+<h3>Worked example: STUDENT</h3>
+<table>
+  <thead><tr><th>Attribute</th><th>Type</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Student_ID</td><td>Key (simple)</td><td>Unique for every student.</td></tr>
+    <tr><td>Full_Name</td><td>Composite</td><td>First name + last name.</td></tr>
+    <tr><td>Email</td><td>Simple</td><td>One indivisible value.</td></tr>
+    <tr><td>Phone_No</td><td>Multivalued</td><td>A student can have more than one phone.</td></tr>
+    <tr><td>GPA</td><td>Derived</td><td>Calculated from the student’s grades.</td></tr>
+  </tbody>
+</table>
+<div class="callout warn"><strong>Common mistake</strong>“Simple” and “single-valued” answer different questions. <em>Simple vs composite</em> asks “can it be split into parts?” <em>Single vs multivalued</em> asks “how many values can one entity have?” An attribute can be both simple <em>and</em> multivalued (e.g. Colour of a car painted in two colours).</div>
+
+<h2>Relationships and cardinality</h2>
+<p><strong>Cardinality</strong> describes how many instances of one entity can relate to instances of another. Getting it right decides where keys go when we build tables in Session 2.</p>
+<table>
+  <thead><tr><th>Cardinality</th><th>Rule</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>One-to-One (1:1)</strong></td><td>Each A relates to at most one B, and each B to at most one A.</td><td>A country has one capital city; a city is the capital of only one country.</td></tr>
+    <tr><td><strong>One-to-Many (1:M)</strong></td><td>Each A relates to many B, but each B relates to at most one A.</td><td>A department employs many employees; each employee works in one department.</td></tr>
+    <tr><td><strong>Many-to-Many (M:N)</strong></td><td>Each A relates to many B, and each B relates to many A.</td><td>A student enrols in many courses; a course has many students.</td></tr>
+  </tbody>
+</table>
+<div class="callout tip"><strong>The two-question trick</strong>Ask the question in <em>both directions</em>: “One department has how many employees?” (many) and “One employee works in how many departments?” (one). So it is 1:M, with the “many” side being Employee.</div>
+<p><strong>Participation</strong> (extra detail): if every instance <em>must</em> take part, participation is <em>total</em> (drawn as a double line). For example, “a flight <em>must</em> have a pilot”. If taking part is optional, it is <em>partial</em> (single line).</p>
+
+<h2>Worked example: products, stores and prices</h2>
+<p><strong>Scenario:</strong> Products are sold at different stores. The <em>price</em> of a product can vary depending on the store, and each store keeps its own stock quantity.</p>
+<p>Product ↔ Store is <strong>M:N</strong> (a product is sold in many stores; a store sells many products). But <code>Price</code> and <code>Quantity_In_Stock</code> belong to neither Product nor Store alone. They describe a <em>product at a store</em>. So we introduce an associative entity, <strong>INVENTORY</strong>, which turns the M:N into two 1:M relationships.</p>
+<figure>
+<svg class="erd" viewBox="0 0 720 150" role="img" aria-label="Product 1 to many Inventory, Store 1 to many Inventory">
+  <rect class="shape" x="20" y="48" width="120" height="44"/><text x="80" y="75" text-anchor="middle" class="t">PRODUCT</text>
+  <line class="ln" x1="140" y1="70" x2="165" y2="70"/>
+  <polygon class="shape" points="225,42 285,70 225,98 165,70"/><text x="225" y="75" text-anchor="middle" class="t sm">Listed in</text>
+  <line class="ln" x1="285" y1="70" x2="300" y2="70"/>
+  <rect class="shape" x="300" y="48" width="120" height="44"/><text x="360" y="75" text-anchor="middle" class="t">INVENTORY</text>
+  <line class="ln" x1="420" y1="70" x2="435" y2="70"/>
+  <polygon class="shape" points="495,42 555,70 495,98 435,70"/><text x="495" y="75" text-anchor="middle" class="t sm">Held by</text>
+  <line class="ln" x1="555" y1="70" x2="580" y2="70"/>
+  <rect class="shape" x="580" y="48" width="120" height="44"/><text x="640" y="75" text-anchor="middle" class="t">STORE</text>
+  <text x="150" y="62" class="card">1</text><text x="289" y="62" class="card">M</text>
+  <text x="423" y="62" class="card">M</text><text x="563" y="62" class="card">1</text>
+  <text x="80" y="118" text-anchor="middle" class="lbl">Product_ID, Name,</text><text x="80" y="134" text-anchor="middle" class="lbl">Description</text>
+  <text x="360" y="118" text-anchor="middle" class="lbl">Price,</text><text x="360" y="134" text-anchor="middle" class="lbl">Quantity_In_Stock</text>
+  <text x="640" y="118" text-anchor="middle" class="lbl">Store_ID, Name,</text><text x="640" y="134" text-anchor="middle" class="lbl">Address</text>
+</svg>
+<figcaption>An M:N relationship with its own attributes is resolved with an associative entity (INVENTORY).</figcaption>
+</figure>
+
+<h2>How to build an ERD: step by step</h2>
+<ol>
+  <li><strong>Find the entities:</strong> underline the important nouns in the scenario.</li>
+  <li><strong>List the attributes</strong> of each entity and choose a <strong>primary key</strong>.</li>
+  <li><strong>Find the relationships:</strong> look for verbs (“enrols”, “employs”, “borrows”).</li>
+  <li><strong>Decide cardinality</strong> by asking the question in both directions.</li>
+  <li><strong>Check for special cases:</strong> weak entities, multivalued or derived attributes, M:N relationships that carry their own data.</li>
+  <li><strong>Draw it</strong> neatly (draw.io, Lucidchart, or paper) and re-read the scenario to check nothing is missing.</li>
+</ol>
+
+<h2>Practice exercises</h2>
+<p>Try these in your notebook or in <a href="https://app.diagrams.net/" target="_blank" rel="noopener">draw.io</a>. Exercise 9 has an interactive self-check activity below.</p>
+<ol>
+  <li><strong>Student Course Enrolment:</strong> students enrol in multiple courses and grades are tracked.</li>
+  <li><strong>Employee Department Structure:</strong> employees, departments and manager relationships.</li>
+  <li><strong>E-Commerce Order System:</strong> customers place orders that contain multiple products.</li>
+  <li><strong>Library Book Lending:</strong> books, authors and borrowers; a book can have multiple authors; a borrower can borrow multiple copies of different books.</li>
+  <li><strong>Airline Flight Reservation:</strong> a pilot may be assigned to many flights; a flight must have a pilot; planes are assigned to flights.</li>
+  <li><strong>Online Recipe Database:</strong> recipes use many ingredients and ingredients appear in many recipes; track the quantity of each ingredient per recipe.</li>
+  <li><strong>Vehicle Insurance Policy:</strong> a customer holds multiple policies; a policy covers multiple vehicles; a vehicle has one-to-one Registration Details.</li>
+  <li><strong>Hospital Patient Records:</strong> patients and doctors (M:N); appointments link a patient and a doctor on a date.</li>
+  <li><strong>Software Bug Tracking:</strong> a bug is assigned to one developer; a developer works on many bugs; bug comments are a weak entity.</li>
+  <li><strong>Artist and Gallery Exhibition:</strong> artists display in many galleries; galleries host many artists.</li>
+</ol>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Databases organise data efficiently, keep it consistent and support many users securely.</li>
+  <li>Every design starts with <strong>entities</strong> (what we track), <strong>attributes</strong> (what we know about them) and <strong>relationships</strong> (how they connect).</li>
+  <li>Cardinality (1:1, 1:M, M:N) and special cases (weak entities, multivalued/derived attributes) must be shown clearly on the ERD.</li>
+  <li><strong>Next session:</strong> converting an ERD into relational tables.</li>
+</ul>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database Design &amp; Development · Study Hub</title>
+  <meta name="description" content="Interactive lessons, activities and scores for the Database Design & Development module.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem('ddd-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <img src="img/favicon.svg" alt="" width="28" height="28">
+        <span><strong>DDD</strong> Study Hub</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/" data-nav="home">Modules</a>
+        <a href="#/dashboard" data-nav="dashboard">My progress</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="score-pill" id="score-pill" title="Your total score">0 pts</span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+        <div id="auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <footer class="footer">
+    <p>Database Design &amp; Development · Interactive study hub</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

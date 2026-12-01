@@ -1,0 +1,13 @@
+{
+  "type": "order",
+  "instructions": "<p>Put the six ER-to-relational mapping steps in the correct order. Drag the items, or use the ▲ ▼ buttons.</p>",
+  "items": [
+    "Map regular (strong) entity types: one table each",
+    "Map weak entity types: include the owner’s PK",
+    "Map binary 1:1 relationships: add an FK to one side",
+    "Map binary 1:M relationships: FK on the “many” side",
+    "Map binary M:N relationships: create a junction table",
+    "Map multivalued attributes: create a separate table"
+  ],
+  "explain": "<p>Entities come first (strong, then weak, because weak entities need their owner's key). Then relationships from simplest to most complex, and finally multivalued attributes.</p>"
+}
