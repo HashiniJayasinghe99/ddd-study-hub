@@ -1,0 +1,30 @@
+{
+  "students4": {
+    "db": "StudentDB",
+    "sql": "CREATE TABLE Students (StudentID INT PRIMARY KEY, Name VARCHAR(50), Age INT, City VARCHAR(30)); INSERT INTO Students VALUES (1,'Nimal',22,'Galle'),(2,'Kaushi',21,'Kandy'),(3,'Nethmi',23,'Galle'),(4,'Ashan',22,'Matara');"
+  },
+  "students": {
+    "db": "StudentDB",
+    "sql": "CREATE TABLE Students (StudentID INT PRIMARY KEY, Name VARCHAR(50), Age INT, City VARCHAR(30)); INSERT INTO Students VALUES (1,'Nimal',22,'Galle'),(2,'Kaushi',21,'Kandy'),(3,'Nethmi',23,'Galle'),(4,'Ashan',20,'Matara'),(5,'Dilini',24,'Colombo'),(6,'Kasun',19,'Colombo'),(7,'Tharindu',26,'Kandy'),(8,'Sachini',25,'Colombo');"
+  },
+  "studentdb_empty": {
+    "db": "StudentDB",
+    "sql": ""
+  },
+  "students_empty": {
+    "db": "StudentDB",
+    "sql": "CREATE TABLE Students (StudentID INT PRIMARY KEY, Name VARCHAR(50), Age INT, City VARCHAR(30));"
+  },
+  "students_nimal": {
+    "db": "StudentDB",
+    "sql": "CREATE TABLE Students (StudentID INT PRIMARY KEY, Name VARCHAR(50), Age INT, City VARCHAR(30)); INSERT INTO Students VALUES (1,'Nimal',22,'Galle');"
+  },
+  "employees_empty": {
+    "db": "HR_System",
+    "sql": "CREATE TABLE Employees (EmployeeID INT PRIMARY KEY, FirstName VARCHAR(50), Department VARCHAR(30), Salary INT);"
+  },
+  "orders": {
+    "db": "Sales_2025",
+    "sql": "CREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerName VARCHAR(50), OrderDate DATE, Amount DECIMAL(10,2)); INSERT INTO Orders VALUES (101,'Perera Stores','2025-01-15',12500.00),(102,'Silva Traders','2025-01-15',8400.50),(103,'Fernando & Sons','2025-01-10',15200.00),(104,'Perera Stores','2025-02-03',3100.75),(105,'Silva Traders','2025-01-10',9900.00);"
+  }
+}

@@ -1,7 +1,7 @@
 // App shell: hash router + views (home, LO, lesson, activity, dashboard).
 import * as store from './store.js';
 import * as fb from './firebase.js';
-import { renderActivity, TYPE_INFO, esc } from './activities.js';
+import { renderActivity, TYPE_INFO, esc, mountPlaygrounds } from './activities.js';
 
 const view = document.getElementById('view');
 let course = null;
@@ -113,6 +113,14 @@ function loView(id) {
         </div>
         <ul class="act-list">${s.activities.map(actItem).join('')}</ul>
       </section>`).join('')}
+    ${(lo.upcoming || []).map((u, i) => `
+      <section class="session locked-session">
+        <div class="session-head">
+          <div class="session-num">${lo.sessions.length + i + 1}</div>
+          <div class="grow"><h2>${esc(u.title)}</h2><p>${esc(u.summary)}</p></div>
+          <span class="status">Coming soon</span>
+        </div>
+      </section>`).join('')}
     ${lo.final?.length ? `<section class="session">
         <div class="session-head"><div class="session-num">★</div>
           <div class="grow"><h2>Final check</h2><p>Test yourself on everything in ${esc(lo.code)}.</p></div></div>
@@ -153,6 +161,7 @@ function afterLesson(id) {
   const art = document.getElementById('lesson');
   const toc = document.getElementById('toc');
   if (!art || !toc) return;
+  mountPlaygrounds(art);
   const heads = [...art.querySelectorAll('h2')].filter((h) => !h.closest('.lesson-end'));
   heads.forEach((h, i) => { if (!h.id) h.id = `sec-${i + 1}`; });
   toc.innerHTML = `<h4>On this page</h4><ol>${heads.map((h) => `<li><a href="#${h.id}" data-target="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;

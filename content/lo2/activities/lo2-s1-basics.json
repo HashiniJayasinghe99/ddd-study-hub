@@ -1,0 +1,19 @@
+{
+  "type": "mcq",
+  "instructions": "<p>Check your understanding of SQL Server, SSMS and basic T-SQL.</p>",
+  "shuffle": true,
+  "questions": [
+    { "q": "What kind of software is Microsoft SQL Server?", "options": ["A spreadsheet program", "A Relational Database Management System (RDBMS)", "A web browser", "A programming language"], "answer": 1, "explain": "SQL Server is Microsoft's RDBMS for storing, organising and retrieving relational data." },
+    { "q": "Which SQL Server edition is free and meant for learning and small applications?", "options": ["Enterprise", "Developer", "Express", "Standard"], "answer": 2, "explain": "Express is the free, entry-level edition." },
+    { "q": "What is <strong>SSMS</strong> used for?", "options": ["Designing ER diagrams", "Connecting to SQL Server, managing databases and running queries", "Hosting websites", "Backing up phones"], "answer": 1, "explain": "SQL Server Management Studio is the client tool for administering SQL Server and writing queries." },
+    { "q": "Which authentication mode allows <em>both</em> Windows logins and SQL Server logins (username + password)?", "options": ["Windows Authentication", "Mixed Mode", "Cloud Mode", "Guest Mode"], "answer": 1, "explain": "Mixed Mode accepts both kinds of login." },
+    { "q": "Many users in a college lab connect over the network to one SQL Server machine. This is a…", "options": ["Stand-alone database", "Client-server database", "Cloud database", "Flat file"], "answer": 1, "explain": "One server, many networked clients = client-server." },
+    { "q": "Azure SQL Database is an example of a…", "options": ["Stand-alone database", "Client-server database", "Cloud database", "Spreadsheet"], "answer": 2, "explain": "It is hosted online by Microsoft: a cloud database." },
+    { "q": "Which statement renames the database <code>StudentDB</code> to <code>Student_Records</code>?", "options": ["RENAME DATABASE StudentDB TO Student_Records;", "ALTER DATABASE StudentDB MODIFY NAME = Student_Records;", "UPDATE DATABASE StudentDB SET NAME = Student_Records;", "CHANGE StudentDB Student_Records;"], "answer": 1, "explain": "T-SQL uses ALTER DATABASE … MODIFY NAME = …" },
+    { "q": "You run <code>DROP DATABASE Office;</code> while <code>USE Office;</code> is active. What happens?", "options": ["Office is deleted", "An error: the database is currently in use", "SQL Server asks for confirmation", "Only the tables are deleted"], "answer": 1, "explain": "You cannot drop (or rename) a database you are using. Run USE master; first." },
+    { "q": "Which query lists all databases on the server?", "options": ["SELECT * FROM Databases;", "SHOW DATABASES;", "SELECT name FROM sys.databases;", "LIST DATABASES;"], "answer": 2, "explain": "sys.databases is SQL Server's system view of databases. (SHOW DATABASES is MySQL.)" },
+    { "q": "What does <code>SELECT TOP 3 * FROM Students ORDER BY Age DESC;</code> return?", "options": ["The 3 youngest students", "The 3 oldest students", "Students aged 3", "3 random students"], "answer": 1, "explain": "ORDER BY Age DESC puts the oldest first; TOP 3 keeps the first three." },
+    { "q": "Which is a valid single-line comment in T-SQL?", "options": ["// note", "# note", "-- note", "<!-- note -->"], "answer": 2, "explain": "-- starts a single-line comment; /* … */ is a multi-line comment." },
+    { "q": "In <code>DECIMAL(10,2)</code>, what does the <strong>2</strong> mean?", "options": ["2 digits in total", "2 digits after the decimal point", "Maximum value 2", "2 rows"], "answer": 1, "explain": "Precision 10 digits in total, scale 2 digits after the point, e.g. 12345678.90." }
+  ]
+}

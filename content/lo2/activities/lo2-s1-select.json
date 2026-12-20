@@ -1,0 +1,56 @@
+{
+  "type": "sql",
+  "instructions": "<p>The <code>Students</code> table in <code>StudentDB</code> already holds 8 students. Press <strong>Execute</strong> on the first task with <code>SELECT * FROM Students;</code> to see the data, then write a query for each task.</p><p>Your result is compared with the expected result, so the columns must be in the order asked for.</p>",
+  "tasks": [
+    {
+      "prompt": "Retrieve <strong>all columns and all rows</strong> from <code>Students</code>.",
+      "dataset": "students",
+      "solution": "SELECT * FROM Students;",
+      "explain": "* means every column."
+    },
+    {
+      "prompt": "Show only each student's <code>Name</code> and <code>City</code> (in that order).",
+      "dataset": "students",
+      "solution": "SELECT Name, City FROM Students;",
+      "explain": "List the columns you want, separated by commas."
+    },
+    {
+      "prompt": "List every city that students come from, with <strong>each city only once</strong>.",
+      "dataset": "students",
+      "solution": "SELECT DISTINCT City FROM Students;",
+      "hint": "One keyword straight after SELECT removes duplicates.",
+      "explain": "DISTINCT removes the repeated Galle, Kandy and Colombo rows."
+    },
+    {
+      "prompt": "Show all columns for all students, <strong>oldest first</strong>.",
+      "dataset": "students",
+      "ordered": true,
+      "solution": "SELECT * FROM Students ORDER BY Age DESC;",
+      "explain": "DESC sorts from highest to lowest."
+    },
+    {
+      "prompt": "Show each student's <code>Name</code> and <code>Age</code>, sorted <strong>alphabetically by name</strong> (A to Z).",
+      "dataset": "students",
+      "ordered": true,
+      "solution": "SELECT Name, Age FROM Students ORDER BY Name ASC;",
+      "explain": "ASC is the default, but writing it makes your intention clear."
+    },
+    {
+      "prompt": "Show all columns for the <strong>3 oldest</strong> students, using <code>TOP</code>.",
+      "dataset": "students",
+      "ordered": true,
+      "require": [{ "re": "\\bTOP\\b", "msg": "Use SELECT TOP to limit the rows: that's the SQL Server way." }],
+      "solution": "SELECT TOP 3 * FROM Students ORDER BY Age DESC;",
+      "hint": "TOP only means something useful when the rows are sorted first.",
+      "explain": "TOP 3 + ORDER BY Age DESC = the three oldest."
+    },
+    {
+      "prompt": "Write a query that lists each city once, sorted A to Z, and put a <strong>single-line comment</strong> above it explaining what it does.",
+      "dataset": "students",
+      "ordered": true,
+      "require": [{ "re": "--", "msg": "Add a single-line comment starting with --" }],
+      "solution": "-- List each city once, in alphabetical order\nSELECT DISTINCT City FROM Students ORDER BY City ASC;",
+      "explain": "Comments make your scripts easier for others (and future you) to understand."
+    }
+  ]
+}

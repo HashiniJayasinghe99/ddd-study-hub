@@ -1,0 +1,219 @@
+<span class="lo-tag">LO2 · Session 1</span>
+<h1>Introduction to SQL Server &amp; Basic Database Operations</h1>
+<p class="lead">In LO1 you <em>designed</em> a database. Now you start <em>building</em> one. This session introduces Microsoft SQL Server and its management tool (SSMS), then walks you through your first SQL commands: creating databases and tables, adding data, and reading it back.</p>
+
+<div class="callout">
+  <strong>By the end of this session you can:</strong>
+  <ul>
+    <li>Describe SQL Server, its editions and SQL Server Management Studio (SSMS).</li>
+    <li>Explain stand-alone, client-server and cloud database models.</li>
+    <li>Sort SQL commands into DDL, DML, DQL and DCL.</li>
+    <li>Create, rename and drop databases with T-SQL and with the SSMS interface.</li>
+    <li>Create a table, insert rows and retrieve them with <code>SELECT</code>, <code>DISTINCT</code>, <code>ORDER BY</code> and <code>TOP</code>.</li>
+    <li>Document your SQL with comments.</li>
+  </ul>
+</div>
+
+<div class="callout tip"><strong>Practise right here</strong>The <em>Try it</em> boxes in this lesson run real SQL in your browser, so you can experiment without installing anything. Behind the scenes they use a lightweight engine that understands the SQL Server commands in this session. For your coursework, always run your scripts in <strong>SSMS</strong> too and take screenshots.</div>
+
+<h2>What is SQL Server?</h2>
+<p><strong>Microsoft SQL Server</strong> is a <strong>Relational Database Management System (RDBMS)</strong>: software that stores, organises, manages and retrieves large volumes of relational data (the tables you designed in LO1).</p>
+<h3>Editions</h3>
+<table>
+  <thead><tr><th>Edition</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Express</strong></td><td>Free, entry-level version for learning and small applications. <em>This is the one we use.</em></td></tr>
+    <tr><td><strong>Developer</strong></td><td>Full features for development and testing, but not allowed for production (live) systems.</td></tr>
+    <tr><td><strong>Enterprise</strong></td><td>Premium edition: maximum performance and scalability for mission-critical systems.</td></tr>
+  </tbody>
+</table>
+<h3>SQL Server Management Studio (SSMS)</h3>
+<p><strong>SSMS</strong> is the tool you use to work with SQL Server: connect to a server, browse databases in the <strong>Object Explorer</strong>, and write and run queries in a <strong>query editor</strong>. SQL Server is the engine; SSMS is the cockpit.</p>
+
+<h2>Installing SQL Server and SSMS</h2>
+<ol>
+  <li><strong>Choose the edition:</strong> download the SQL Server <strong>Express</strong> installer from Microsoft.</li>
+  <li><strong>Install the database engine</strong> and choose the security mode:
+    <ul>
+      <li><strong>Windows Authentication</strong>: log in with your Windows account (integrated security).</li>
+      <li><strong>Mixed Mode</strong>: allows both Windows logins and SQL Server logins (username + password, e.g. <code>sa</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Install SSMS</strong> separately from the Microsoft download page. It is a standalone application.</li>
+  <li><strong>Connect:</strong> open SSMS and connect to your instance, e.g. <code>(local)\SQLEXPRESS</code> or <code>localhost\SQLEXPRESS</code>.</li>
+</ol>
+
+<h2>Types of database models</h2>
+<div class="cards-2">
+  <div class="mini"><h4>💻 Stand-alone</h4><p>Installed and used on a single computer. <br><em>e.g. SQL Server Express on your laptop</em></p></div>
+  <div class="mini"><h4>🖧 Client-server</h4><p>One server, many users connecting from client machines over a network. <br><em>e.g. SQL Server on the college network</em></p></div>
+  <div class="mini"><h4>☁️ Cloud</h4><p>Hosted online: scalable and reachable from anywhere. <br><em>e.g. Azure SQL Database, AWS RDS</em></p></div>
+</div>
+
+<h2>SQL language overview</h2>
+<p><strong>SQL</strong> (Structured Query Language) is the language for talking to relational databases. SQL Server's dialect is called <strong>T-SQL</strong> (Transact-SQL). Most everyday work is <strong>CRUD</strong>: <strong>C</strong>reate, <strong>R</strong>ead, <strong>U</strong>pdate, <strong>D</strong>elete.</p>
+<table>
+  <thead><tr><th>Category</th><th>Purpose</th><th>Commands</th></tr></thead>
+  <tbody>
+    <tr><td><strong>DDL</strong>: Data Definition Language</td><td>Defines the <em>structure</em> (databases, tables)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr>
+    <tr><td><strong>DML</strong>: Data Manipulation Language</td><td>Changes the <em>data</em> inside tables</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr>
+    <tr><td><strong>DQL</strong>: Data Query Language</td><td>Reads data</td><td><code>SELECT</code></td></tr>
+    <tr><td><strong>DCL</strong>: Data Control Language</td><td>Controls <em>permissions</em></td><td><code>GRANT</code>, <code>REVOKE</code></td></tr>
+  </tbody>
+</table>
+<div class="callout tip"><strong>Memory hook</strong>DDL builds the <em>container</em>, DML fills and changes the <em>contents</em>, DQL <em>looks</em>, DCL decides <em>who may</em>.</div>
+
+<h2>Creating and managing databases</h2>
+<h3>Create a database: T-SQL method</h3>
+<pre><code>CREATE DATABASE StudentDB;</code></pre>
+<ol>
+  <li>Open SSMS and connect to your instance, e.g. <code>(local)\SQLEXPRESS</code>.</li>
+  <li>Click <strong>New Query</strong> on the toolbar.</li>
+  <li>Type the command.</li>
+  <li>Click <strong>Execute</strong> or press <kbd>F5</kbd>.</li>
+  <li>Check the <strong>Messages</strong> tab: <em>Commands completed successfully.</em></li>
+  <li>In Object Explorer, right-click <strong>Databases</strong> → <strong>Refresh</strong>. <code>StudentDB</code> now appears.</li>
+</ol>
+<h3>Create a database: GUI method</h3>
+<ol>
+  <li>In Object Explorer, right-click the <strong>Databases</strong> folder → <strong>New Database…</strong></li>
+  <li>Type <code>StudentDB</code> in <em>Database name</em> and click <strong>OK</strong>.</li>
+</ol>
+<h3>Rename, delete and list databases</h3>
+<pre><code>-- Rename
+ALTER DATABASE StudentDB MODIFY NAME = Student_Records;
+
+-- Delete (permanent!)
+DROP DATABASE Student_Records;
+
+-- List all databases on the server
+SELECT name FROM sys.databases;</code></pre>
+<div class="callout warn"><strong>Be careful with DROP DATABASE</strong><code>DROP DATABASE</code> permanently deletes the database and <em>everything</em> in it, with no warning and no undo. Always have a backup. Also, you <strong>cannot drop or rename a database you are currently using</strong>. Switch to another one first with <code>USE master;</code></div>
+<div class="sql-try" data-dataset="studentdb_empty"><pre>CREATE DATABASE Office;
+ALTER DATABASE Office MODIFY NAME = Corporate_Records;
+SELECT name FROM sys.databases;</pre></div>
+
+<h2>Creating tables</h2>
+<p>A database is empty until you create tables in it. Make sure you are in the right database first with <code>USE</code>:</p>
+<pre><code>USE StudentDB;
+
+CREATE TABLE Students (
+  StudentID INT PRIMARY KEY,
+  Name      VARCHAR(50),
+  Age       INT,
+  City      VARCHAR(30)
+);</code></pre>
+<table>
+  <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>StudentID INT PRIMARY KEY</code></td><td>Whole number; the primary key, so every value must be unique and not NULL.</td></tr>
+    <tr><td><code>Name VARCHAR(50)</code></td><td>Text of up to 50 characters.</td></tr>
+    <tr><td><code>Age INT</code></td><td>Whole number.</td></tr>
+    <tr><td><code>City VARCHAR(30)</code></td><td>Text of up to 30 characters.</td></tr>
+  </tbody>
+</table>
+<h3>Common data types</h3>
+<table>
+  <thead><tr><th>Type</th><th>Stores</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>INT</code></td><td>Whole numbers</td><td>22, 1001</td></tr>
+    <tr><td><code>VARCHAR(n)</code></td><td>Text up to <em>n</em> characters</td><td>'Galle'</td></tr>
+    <tr><td><code>DECIMAL(p,s)</code></td><td>Exact numbers with <em>s</em> decimal places (<em>p</em> digits in total)</td><td><code>DECIMAL(10,2)</code> → 12500.75</td></tr>
+    <tr><td><code>DATE</code></td><td>A calendar date, written 'YYYY-MM-DD'</td><td>'2025-01-15'</td></tr>
+    <tr><td><code>BIT</code></td><td>0 or 1 (true / false)</td><td>1</td></tr>
+  </tbody>
+</table>
+<p>To check which tables exist in the current database:</p>
+<pre><code>SELECT * FROM sys.tables;</code></pre>
+<div class="callout"><strong>Connecting to LO1</strong>Each table in your relational schema becomes a <code>CREATE TABLE</code> statement. The underlined primary key becomes <code>PRIMARY KEY</code>. (Foreign keys come in Session 3.)</div>
+
+<h2>Inserting data (DML)</h2>
+<h3>One row at a time</h3>
+<pre><code>INSERT INTO Students (StudentID, Name, Age, City)
+VALUES (1, 'Nimal', 22, 'Galle');</code></pre>
+<p>The values must be in the same order as the columns you list. Text and dates go in <strong>single quotes</strong>; numbers don't. SSMS replies <em>(1 row affected)</em>.</p>
+<h3>Several rows in one statement</h3>
+<pre><code>INSERT INTO Students
+VALUES
+  (2, 'Kaushi', 21, 'Kandy'),
+  (3, 'Nethmi', 23, 'Galle'),
+  (4, 'Ashan',  22, 'Matara');</code></pre>
+<p>Without a column list, you must supply a value for <em>every</em> column, in the table's column order. SSMS replies <em>(3 rows affected)</em>.</p>
+<div class="callout warn"><strong>Common mistakes</strong><ul>
+  <li>Using “smart quotes” copied from Word or PowerPoint (‘Kaushi’). SQL needs plain <code>'</code> quotes.</li>
+  <li>Inserting a duplicate primary key: SQL Server refuses with <em>Violation of PRIMARY KEY constraint</em>.</li>
+  <li>Supplying the wrong number of values for the columns.</li>
+</ul></div>
+<div class="sql-try" data-dataset="students_empty"><pre>INSERT INTO Students (StudentID, Name, Age, City)
+VALUES (1, 'Nimal', 22, 'Galle');
+
+INSERT INTO Students
+VALUES
+  (2, 'Kaushi', 21, 'Kandy'),
+  (3, 'Nethmi', 23, 'Galle'),
+  (4, 'Ashan',  22, 'Matara');
+
+SELECT * FROM Students;</pre></div>
+
+<h2>Retrieving data with SELECT (DQL)</h2>
+<table>
+  <thead><tr><th>Goal</th><th>Query</th></tr></thead>
+  <tbody>
+    <tr><td>All columns, all rows</td><td><code>SELECT * FROM Students;</code></td></tr>
+    <tr><td>Only some columns</td><td><code>SELECT Name, City FROM Students;</code></td></tr>
+  </tbody>
+</table>
+<p>The <code>*</code> wildcard means “every column”. Listing columns gives a shorter, clearer result, and the columns appear in the order you list them.</p>
+<div class="sql-try" data-dataset="students4"><pre>SELECT Name, City FROM Students;</pre></div>
+
+<h2>Unique values: SELECT DISTINCT</h2>
+<p><code>DISTINCT</code> goes straight after <code>SELECT</code> and removes duplicate rows from the result. Two students live in Galle, but Galle is listed once:</p>
+<pre><code>SELECT DISTINCT City FROM Students;</code></pre>
+<p>With several columns, it is the <strong>combination</strong> that must be unique: <code>SELECT DISTINCT Age, City FROM Students;</code> returns every different Age + City pair.</p>
+<div class="sql-try" data-dataset="students4"><pre>SELECT DISTINCT City FROM Students;</pre></div>
+
+<h2>Sorting with ORDER BY</h2>
+<pre><code>SELECT * FROM Students ORDER BY Age ASC;   -- youngest first (ASC is the default)
+SELECT * FROM Students ORDER BY Age DESC;  -- oldest first
+SELECT * FROM Students ORDER BY City ASC, Age DESC;  -- by city, then oldest first within each city</code></pre>
+<ul>
+  <li><strong>ASC</strong>: lowest to highest (A→Z, 1→100, oldest date → newest).</li>
+  <li><strong>DESC</strong>: highest to lowest (Z→A, 100→1, newest date → oldest).</li>
+</ul>
+<div class="sql-try" data-dataset="students4"><pre>SELECT * FROM Students ORDER BY Age DESC;</pre></div>
+
+<h2>Limiting results with SELECT TOP</h2>
+<pre><code>SELECT TOP 3 * FROM Students;               -- the first 3 rows
+SELECT TOP 50 PERCENT * FROM Students;      -- half of the rows
+SELECT TOP 2 * FROM Students ORDER BY Age DESC;  -- the 2 oldest students</code></pre>
+<p>Full syntax: <code>SELECT TOP n [PERCENT] [WITH TIES] columns FROM table [ORDER BY …]</code>. <code>WITH TIES</code> also returns rows that tie with the last row, and needs <code>ORDER BY</code>.</p>
+<div class="callout tip"><strong>Always pair TOP with ORDER BY</strong>Without <code>ORDER BY</code>, “top 3” just means “any 3 rows”. To get the highest marks or the newest orders, sort first. (MySQL and SQLite use <code>LIMIT 3</code> at the end instead of <code>TOP 3</code>.)</div>
+<div class="sql-try" data-dataset="students4"><pre>SELECT TOP 2 * FROM Students ORDER BY Age DESC;</pre></div>
+
+<h2>Comments</h2>
+<p>Comments are notes the database ignores. Use them to explain your code, or to switch a line off while testing.</p>
+<pre><code>-- Single-line comment: everything after -- is ignored
+
+/* Multi-line comment:
+   useful for headers, longer explanations,
+   or commenting out a whole block of code */
+SELECT Name FROM Students;  -- comments can follow code too</code></pre>
+
+<h2>Practice activities from class</h2>
+<p>Do these in <strong>SSMS</strong> and keep screenshots of each step for your portfolio. Interactive versions of 1 and 2 are in the activities below.</p>
+<ol>
+  <li><strong>Databases:</strong> create <code>Office</code>, rename it to <code>Corporate_Records</code>, then delete it. Repeat with <code>School</code> → <code>Student_Data</code>, and with <code>Apartment_Details</code> → <code>Apartment_Records</code>.</li>
+  <li><strong>Employee onboarding:</strong> create <code>HR_System</code>; create <code>Employees(EmployeeID INT PRIMARY KEY, FirstName VARCHAR(50), Department VARCHAR(30), Salary INT)</code>; insert three employees with one <code>INSERT</code>; select everything to confirm.</li>
+  <li><strong>Reporting:</strong> create <code>Sales_2025</code> with <code>Orders(OrderID INT PRIMARY KEY, CustomerName VARCHAR(50), OrderDate DATE, Amount DECIMAL(10,2))</code>; insert at least 4 orders (two customers on the same date); show only OrderDate and CustomerName; then sort all orders by OrderDate ascending and Amount descending.</li>
+</ol>
+<p><em>The class activities on adding, changing and dropping columns use <code>ALTER TABLE</code>, which is covered in Session 3.</em></p>
+
+<h2>Summary</h2>
+<ul>
+  <li>SQL Server is Microsoft's RDBMS; SSMS is the tool for managing it. Express is the free edition.</li>
+  <li>SQL commands fall into DDL (structure), DML (data), DQL (queries) and DCL (permissions).</li>
+  <li><code>CREATE</code> / <code>ALTER … MODIFY NAME</code> / <code>DROP DATABASE</code> manage databases; <code>USE</code> switches between them.</li>
+  <li><code>CREATE TABLE</code> defines columns, data types and the primary key; <code>INSERT INTO</code> adds rows.</li>
+  <li><code>SELECT</code> reads data; <code>DISTINCT</code> removes duplicates, <code>ORDER BY</code> sorts, <code>TOP</code> limits.</li>
+  <li><strong>Next session:</strong> filtering with <code>WHERE</code>, aggregate functions, <code>GROUP BY</code>, <code>UPDATE</code>, <code>DELETE</code> and <code>LIKE</code>.</li>
+</ul>

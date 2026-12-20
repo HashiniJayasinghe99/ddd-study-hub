@@ -1,0 +1,34 @@
+{
+  "type": "sql",
+  "instructions": "<p>Write T-SQL for each task. Press <strong>Execute</strong> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) to test it, then <strong>Check all answers</strong> when you're done.</p><p>Each Execute starts from a fresh server, so include every statement the task needs. Put each statement on its own line (ending with <code>;</code> is good practice).</p>",
+  "tasks": [
+    {
+      "prompt": "Create a database named <code>Office</code>, rename it to <code>Corporate_Records</code>, then delete it.",
+      "log": true,
+      "solution": "CREATE DATABASE Office;\nALTER DATABASE Office MODIFY NAME = Corporate_Records;\nDROP DATABASE Corporate_Records;",
+      "hint": "Three statements: CREATE DATABASE, ALTER DATABASE … MODIFY NAME = …, DROP DATABASE.",
+      "explain": "Create, rename, drop: the full life cycle of a database."
+    },
+    {
+      "prompt": "Create a database named <code>School</code>, rename it to <code>Student_Data</code>, then delete it.",
+      "log": true,
+      "solution": "CREATE DATABASE School;\nALTER DATABASE School MODIFY NAME = Student_Data;\nDROP DATABASE Student_Data;",
+      "explain": "After the rename, the old name School no longer exists, so you must drop Student_Data."
+    },
+    {
+      "prompt": "Create a database named <code>Library</code>, then list the names of all databases on the server.",
+      "solution": "CREATE DATABASE Library;\nSELECT name FROM sys.databases;",
+      "hint": "SQL Server keeps a list of databases in the system view <code>sys.databases</code>.",
+      "explain": "sys.databases is how you check which databases exist."
+    },
+    {
+      "prompt": "This script fails with <em>“Cannot drop database because it is currently in use.”</em> Fix it so that it creates and then drops <code>Temp_DB</code>.",
+      "starter": "CREATE DATABASE Temp_DB;\nUSE Temp_DB;\nDROP DATABASE Temp_DB;\n",
+      "log": true,
+      "require": [{ "re": "USE\\s+\\[?master\\]?", "msg": "Switch to another database (e.g. USE master;) before dropping." }],
+      "solution": "CREATE DATABASE Temp_DB;\nUSE Temp_DB;\nUSE master;\nDROP DATABASE Temp_DB;",
+      "hint": "You can't drop the database you're standing in. Which database can you always switch to?",
+      "explain": "USE master; moves you out of Temp_DB so it can be dropped."
+    }
+  ]
+}

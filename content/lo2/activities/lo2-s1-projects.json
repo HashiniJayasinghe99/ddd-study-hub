@@ -1,0 +1,38 @@
+{
+  "type": "sql",
+  "instructions": "<p>Two small projects based on the class activities. Write complete scripts, including <code>CREATE DATABASE</code> and <code>USE</code> where asked. Each Execute starts from a fresh server.</p>",
+  "tasks": [
+    {
+      "prompt": "<strong>HR_System:</strong> create a database named <code>HR_System</code>, switch to it, and create a table <code>Employees</code> with columns <code>EmployeeID</code> (INT, primary key), <code>FirstName</code> (VARCHAR(50)), <code>Department</code> (VARCHAR(30)) and <code>Salary</code> (INT).",
+      "verifyIn": "HR_System",
+      "verify": ["SELECT lower(name) AS col, CASE WHEN lower(type) LIKE '%int%' THEN 'int' WHEN lower(type) LIKE '%char%' THEN 'text' ELSE lower(type) END AS kind, pk FROM pragma_table_info('Employees') ORDER BY cid"],
+      "verifyMsg": "HR_System should contain an Employees table with the four columns, types and primary key asked for.",
+      "solution": "CREATE DATABASE HR_System;\nUSE HR_System;\nCREATE TABLE Employees (\n  EmployeeID INT PRIMARY KEY,\n  FirstName VARCHAR(50),\n  Department VARCHAR(30),\n  Salary INT\n);",
+      "hint": "Without <code>USE HR_System;</code> the table would be created in the wrong database.",
+      "explain": "CREATE DATABASE → USE → CREATE TABLE is the usual start of every project."
+    },
+    {
+      "prompt": "<strong>HR_System:</strong> the <code>Employees</code> table is ready. Insert <strong>three employees of your choice</strong> using a <strong>single</strong> <code>INSERT</code>, then select all columns and rows to confirm.",
+      "dataset": "employees_empty",
+      "shape": true,
+      "forbid": [{ "re": "INSERT[\\s\\S]*INSERT", "msg": "Use one INSERT statement with three value lists." }],
+      "solution": "INSERT INTO Employees VALUES\n  (1, 'Amal', 'IT', 120000),\n  (2, 'Dinithi', 'HR', 95000),\n  (3, 'Ruwan', 'Finance', 105000);\nSELECT * FROM Employees;",
+      "hint": "Finish with <code>SELECT * FROM Employees;</code>. Your result should show 3 rows and 4 columns.",
+      "explain": "Any three employees are fine: the check looks for 3 rows × 4 columns."
+    },
+    {
+      "prompt": "<strong>Sales_2025:</strong> the <code>Orders</code> table holds five orders. Display only the <code>OrderDate</code> and <code>CustomerName</code> columns (in that order).",
+      "dataset": "orders",
+      "solution": "SELECT OrderDate, CustomerName FROM Orders;",
+      "explain": "Choosing columns keeps a report focused."
+    },
+    {
+      "prompt": "<strong>Sales_2025:</strong> show all columns of all orders, sorted by <code>OrderDate</code> (earliest first) and then, for orders on the same date, by <code>Amount</code> (largest first).",
+      "dataset": "orders",
+      "ordered": true,
+      "solution": "SELECT * FROM Orders ORDER BY OrderDate ASC, Amount DESC;",
+      "hint": "ORDER BY can take two columns, each with its own ASC or DESC.",
+      "explain": "The second column only decides the order among rows that tie on the first."
+    }
+  ]
+}

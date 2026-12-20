@@ -52,7 +52,19 @@ Points per activity must be **≤ 100** (enforced by the Firestore rules).
 | `spot` | `tasks: [{ text, relation, attributes: [{ name, key?, pick? }], explain }]` |
 | `selfcheck` | `scenario`, `hint?`, `model`, `checklist: [..]`. The student reveals the model answer and ticks what they got right. |
 
-All activities can have an `instructions` HTML string. Score = `round(points × correct ÷ total)`, and the best attempt is kept.
+| `sql` | `tasks: [{ prompt, solution, dataset?, db?, starter?, hint?, explain?, ordered?, shape?, log?, verify?: [sql], verifyIn?, verifyMsg?, require?/forbid?: [{ re, msg }] }]`. The student's SQL and the model `solution` both run on a fresh copy of `dataset` (from `content/datasets.json`). By default the last result tables are compared. `ordered` checks row order, `shape` checks only rows × columns, `log` compares the CREATE/RENAME/DROP DATABASE steps, and `verify` runs queries afterwards (in `verifyIn`) and compares their results. |
+
+All activities can have an `instructions` HTML string.
+
+### SQL practice editor
+
+`js/sqlsim.js` runs SQL in the browser with SQLite (sql.js, loaded from cdnjs) and translates the T-SQL taught in LO2: `CREATE/DROP DATABASE`, `ALTER DATABASE … MODIFY NAME`, `USE`, `GO`, `SELECT TOP n [PERCENT]`, `sys.databases`, `sys.tables` and `N'…'` strings, with SSMS-style messages. Statements can be separated by `;` or simply put on new lines. Not supported: `WITH TIES`, and `ALTER TABLE … ALTER COLUMN` (SQLite limitation).
+
+Add a "Try it" box to any lesson with:
+
+```html
+<div class="sql-try" data-dataset="students4"><pre>SELECT * FROM Students;</pre></div>
+``` Score = `round(points × correct ÷ total)`, and the best attempt is kept.
 
 ## Publish on GitHub Pages
 

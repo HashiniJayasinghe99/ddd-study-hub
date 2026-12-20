@@ -10,6 +10,7 @@ export const TYPE_INFO = {
   order: { icon: '↕️', label: 'Put in order' },
   spot: { icon: '🔍', label: 'Spot the attributes' },
   selfcheck: { icon: '✍️', label: 'Practice + self-check' },
+  sql: { icon: '🧑‍💻', label: 'SQL practice' },
 };
 
 export function renderActivity(root, def, ctx) {
@@ -350,4 +351,169 @@ function selfcheck(root, def, ctx) {
   });
 }
 
-const ENGINES = { mcq, bucket, match, order, spot, selfcheck };
+/* ---------- SQL practice ---------- */
+// { tasks: [{ prompt, dataset?, db?, starter?, hint?, solution,
+//             ordered?, shape?, log?: bool, verify?: [sql], verifyIn?, verifyMsg?,
+//             require?: [{re,msg}], forbid?: [{re,msg}] }] }
+// dataset = key in content/datasets.json ({ db, sql }) that is loaded before the student's SQL.
+
+let datasetsPromise = null;
+function getDatasets() {
+  if (!datasetsPromise) datasetsPromise = fetch('content/datasets.json').then((r) => r.json()).catch(() => ({}));
+  return datasetsPromise;
+}
+async function simOptions(spec) {
+  const ds = spec.dataset ? (await getDatasets())[spec.dataset] : null;
+  return { setup: ds?.sql || '', db: spec.db ?? ds?.db ?? null };
+}
+
+function renderOutput(box, out) {
+  box.hidden = false;
+  box.innerHTML = out.map((o) => {
+    if (o.type === 'error') return `<div class="sql-msg sql-err">✘ ${esc(o.text)}</div>`;
+    if (o.type === 'msg') return `<div class="sql-msg">${esc(o.text)}</div>`;
+    const shown = o.rows.slice(0, 50);
+    return `<div class="sql-result"><table class="data-table"><thead><tr>${o.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${shown.map((r) => `<tr>${r.map((v) => `<td>${v === null ? '<em>NULL</em>' : esc(v)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${o.columns.length || 1}"><em>(0 rows)</em></td></tr>`}</tbody></table>
+      <div class="sql-msg">(${o.rows.length} row${o.rows.length === 1 ? '' : 's'} affected)${o.rows.length > 50 ? ' · first 50 shown' : ''}</div></div>`;
+  }).join('');
+}
+
+/** An SQL editor with a Run button. Used inside SQL activities and as "Try it" boxes in lessons. */
+export function sqlEditor(spec) {
+  const el = html(`<div class="sql-editor">
+    <div class="sql-bar"><span>SQL Query <small>· current database: <code>…</code></small></span>
+      <span class="btn-row"><button type="button" class="btn btn-small" data-reset title="Restore the starting code">Reset</button>
+      <button type="button" class="btn btn-small btn-primary" data-run title="Ctrl+Enter">▶ Execute</button></span></div>
+    <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL code"></textarea>
+    <div class="sql-out" aria-live="polite" hidden></div>
+  </div>`).firstElementChild;
+  const ta = el.querySelector('textarea');
+  const outBox = el.querySelector('.sql-out');
+  const start = spec.starter ?? '';
+  ta.value = start;
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = `${Math.max(120, ta.scrollHeight + 4)}px`; };
+  ta.addEventListener('input', fit);
+  setTimeout(fit, 0);
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      const s = ta.selectionStart;
+      ta.setRangeText('  ', s, ta.selectionEnd, 'end');
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault(); run();
+    }
+  });
+  async function run() {
+    outBox.hidden = false;
+    outBox.innerHTML = '<div class="sql-msg">Running…</div>';
+    try {
+      const { loadSQL, Sim } = await import('./sqlsim.js');
+      const SQL = await loadSQL();
+      const sim = new Sim(SQL, await simOptions(spec));
+      renderOutput(outBox, sim.run(ta.value));
+      sim.close();
+    } catch (e) {
+      renderOutput(outBox, [{ type: 'error', text: e.message }]);
+    }
+  }
+  el.querySelector('[data-run]').addEventListener('click', run);
+  el.querySelector('[data-reset]').addEventListener('click', () => { ta.value = start; fit(); outBox.hidden = true; });
+  // Show the database name once the dataset is known.
+  simOptions(spec).then((o) => { const c = el.querySelector('.sql-bar code'); if (c) c.textContent = o.db || 'master'; });
+  return { el, getCode: () => ta.value, outBox };
+}
+
+/** Mount "Try it" boxes in a lesson: <div class="sql-try" data-dataset="students"><pre>SQL</pre></div> */
+export function mountPlaygrounds(root) {
+  root.querySelectorAll('.sql-try').forEach((box) => {
+    const starter = box.querySelector('pre')?.textContent.trim() || '';
+    const ed = sqlEditor({ dataset: box.dataset.dataset, db: box.dataset.db, starter, dbLabel: ' ' });
+    box.innerHTML = '<div class="sql-try-label">🧪 Try it: edit the SQL and press Execute</div>';
+    box.append(ed.el);
+  });
+}
+
+async function checkSqlTask(task, code) {
+  const { loadSQL, Sim, compareTables, lastTable } = await import('./sqlsim.js');
+  const SQL = await loadSQL();
+  const opts = await simOptions(task);
+  const mine = new Sim(SQL, opts);
+  const model = new Sim(SQL, opts);
+  try {
+    const outMine = mine.run(code);
+    const outModel = model.run(task.solution);
+    const err = outMine.find((o) => o.type === 'error');
+    if (err) return `Your SQL gave an error: ${err.text}`;
+    for (const r of task.require || []) if (!new RegExp(r.re, 'i').test(code)) return r.msg;
+    for (const r of task.forbid || []) if (new RegExp(r.re, 'i').test(code)) return r.msg;
+    if (task.log) {
+      const got = mine.log.map((x) => x.toLowerCase()).join(' → ');
+      const want = model.log.map((x) => x.toLowerCase()).join(' → ');
+      if (got !== want) {
+        return `Your database steps don't match. Expected: ${model.log.join(' → ') || '(none)'}. Yours: ${mine.log.join(' → ') || '(none)'}.`;
+      }
+    }
+    if (task.verify) {
+      for (const q of task.verify) {
+        const a = mine.query(q, task.verifyIn);
+        const b = model.query(q, task.verifyIn);
+        if (a.error) return task.verifyMsg ? `${task.verifyMsg} (${a.error})` : a.error;
+        const why = compareTables(a, b, { ordered: true });
+        if (why) return task.verifyMsg || why;
+      }
+    }
+    if (!task.verify && !task.log) {
+      return compareTables(lastTable(outMine), lastTable(outModel), { ordered: !!task.ordered, shape: !!task.shape });
+    }
+    return null;
+  } finally {
+    mine.close(); model.close();
+  }
+}
+
+function sql(root, def, ctx) {
+  const cards = def.tasks.map((t, i) => {
+    const card = html(`<div class="sql-task">
+      <p class="sql-prompt"><span class="qnum">${i + 1}</span>${t.prompt}</p>
+      ${t.hint ? `<details class="sql-hint"><summary>Hint</summary>${t.hint}</details>` : ''}
+      <div data-ed></div>
+      <div class="feedback" hidden></div>
+    </div>`).firstElementChild;
+    const ed = sqlEditor({ ...t, starter: t.starter ?? '-- Write your SQL here\n', dbLabel: ' ' });
+    card.querySelector('[data-ed]').append(ed.el);
+    root.append(card);
+    return { card, ed, t };
+  });
+  const bar = checkBar('Check all answers');
+  root.append(bar);
+  bar.querySelector('[data-check]').addEventListener('click', async () => {
+    const hint = bar.querySelector('[data-hint]');
+    const blank = cards.filter(({ ed }) => !stripSql(ed.getCode())).length;
+    if (blank) { hint.textContent = `Write SQL for every task first (${blank} empty).`; return; }
+    const btn = bar.querySelector('[data-check]');
+    btn.disabled = true; btn.textContent = 'Checking…';
+    let correct = 0;
+    try {
+      for (const { card, ed, t } of cards) {
+        const why = await checkSqlTask(t, ed.getCode());
+        if (!why) correct++;
+        card.classList.add(why ? 'no' : 'ok');
+        const fb = card.querySelector('.feedback');
+        fb.hidden = false;
+        fb.className = `feedback ${why ? 'bad' : 'good'}`;
+        fb.innerHTML = `<strong>${why ? 'Not yet.' : 'Correct.'}</strong> ${why ? esc(why) : (t.explain || '')}
+          <details><summary>Show a model answer</summary><pre><code>${esc(t.solution.trim())}</code></pre>${why && t.explain ? t.explain : ''}</details>`;
+      }
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Check all answers';
+      hint.textContent = e.message;
+      return;
+    }
+    bar.remove();
+    ctx.submit(correct, cards.length);
+  });
+}
+const stripSql = (s) => s.replace(/--[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
+
+const ENGINES = { mcq, bucket, match, order, spot, selfcheck, sql };

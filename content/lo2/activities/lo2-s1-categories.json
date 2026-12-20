@@ -1,0 +1,17 @@
+{
+  "type": "bucket",
+  "instructions": "<p>Sort each SQL command into its category.</p>",
+  "buckets": ["DDL (structure)", "DML (data)", "DQL (query)", "DCL (permissions)"],
+  "items": [
+    { "text": "CREATE TABLE Students (...)", "bucket": "DDL (structure)", "explain": "Defines a new table." },
+    { "text": "ALTER DATABASE StudentDB MODIFY NAME = ...", "bucket": "DDL (structure)", "explain": "Changes a database's definition." },
+    { "text": "DROP DATABASE Office", "bucket": "DDL (structure)", "explain": "Removes a structure." },
+    { "text": "INSERT INTO Students VALUES (...)", "bucket": "DML (data)", "explain": "Adds rows of data." },
+    { "text": "UPDATE Students SET City = 'Kandy'", "bucket": "DML (data)", "explain": "Changes existing data." },
+    { "text": "DELETE FROM Students WHERE ...", "bucket": "DML (data)", "explain": "Removes rows (the table stays)." },
+    { "text": "SELECT DISTINCT City FROM Students", "bucket": "DQL (query)", "explain": "Reads data." },
+    { "text": "SELECT TOP 3 * FROM Students", "bucket": "DQL (query)", "explain": "Reads data." },
+    { "text": "GRANT SELECT ON Students TO Lecturer", "bucket": "DCL (permissions)", "explain": "Gives a permission." },
+    { "text": "REVOKE SELECT ON Students FROM Lecturer", "bucket": "DCL (permissions)", "explain": "Takes a permission away." }
+  ]
+}

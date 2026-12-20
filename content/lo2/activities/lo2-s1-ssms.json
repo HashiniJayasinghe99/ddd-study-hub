@@ -1,0 +1,13 @@
+{
+  "type": "order",
+  "instructions": "<p>Put the steps for creating <code>StudentDB</code> with a T-SQL command in SSMS in the right order.</p>",
+  "items": [
+    "Open SSMS and connect to your instance, e.g. (local)\\SQLEXPRESS",
+    "Click “New Query” on the toolbar",
+    "Type CREATE DATABASE StudentDB;",
+    "Click Execute (or press F5)",
+    "Check the Messages tab says “Commands completed successfully.”",
+    "Right-click Databases in Object Explorer → Refresh to see StudentDB"
+  ],
+  "explain": "<p>Connect, open an editor, write, run, read the message, then refresh Object Explorer: new objects don't appear until you refresh.</p>"
+}

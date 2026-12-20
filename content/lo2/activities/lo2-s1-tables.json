@@ -1,0 +1,34 @@
+{
+  "type": "sql",
+  "instructions": "<p>You are working in the <code>StudentDB</code> database. Write the SQL for each task, test it with <strong>Execute</strong>, then press <strong>Check all answers</strong>.</p>",
+  "tasks": [
+    {
+      "prompt": "Create a table named <code>Students</code> with these columns: <code>StudentID</code> (whole number, primary key), <code>Name</code> (text up to 50 characters), <code>Age</code> (whole number) and <code>City</code> (text up to 30 characters).",
+      "dataset": "studentdb_empty",
+      "verify": ["SELECT lower(name) AS col, CASE WHEN lower(type) LIKE '%int%' THEN 'int' WHEN lower(type) LIKE '%char%' THEN 'text' ELSE lower(type) END AS kind, pk FROM pragma_table_info('Students') ORDER BY cid"],
+      "verifyMsg": "The Students table doesn't have the right columns, types or primary key. Check names, order, INT / VARCHAR and PRIMARY KEY.",
+      "solution": "CREATE TABLE Students (\n  StudentID INT PRIMARY KEY,\n  Name VARCHAR(50),\n  Age INT,\n  City VARCHAR(30)\n);",
+      "hint": "<code>CREATE TABLE Students ( column TYPE, … );</code> with <code>PRIMARY KEY</code> after StudentID's type.",
+      "explain": "Each column has a name and a data type; PRIMARY KEY makes StudentID unique and required."
+    },
+    {
+      "prompt": "The <code>Students</code> table exists and is empty. Insert one row: student <strong>1</strong>, <strong>Nimal</strong>, age <strong>22</strong>, from <strong>Galle</strong>.",
+      "dataset": "students_empty",
+      "verify": ["SELECT * FROM Students ORDER BY StudentID"],
+      "verifyMsg": "The table doesn't contain exactly the row asked for. Check the values, spelling and quotes.",
+      "solution": "INSERT INTO Students (StudentID, Name, Age, City)\nVALUES (1, 'Nimal', 22, 'Galle');",
+      "hint": "Text goes in single quotes: <code>'Nimal'</code>. Numbers don't.",
+      "explain": "Listing the columns makes the statement clear and safe if the table changes later."
+    },
+    {
+      "prompt": "Nimal is already in the table. Using <strong>one</strong> <code>INSERT</code> statement, add: (2, Kaushi, 21, Kandy), (3, Nethmi, 23, Galle) and (4, Ashan, 22, Matara).",
+      "dataset": "students_nimal",
+      "verify": ["SELECT * FROM Students ORDER BY StudentID"],
+      "verifyMsg": "The table should contain exactly Nimal plus the three new students. Check every value.",
+      "forbid": [{ "re": "INSERT[\\s\\S]*INSERT", "msg": "Use a single INSERT statement with several value lists separated by commas." }],
+      "solution": "INSERT INTO Students\nVALUES\n  (2, 'Kaushi', 21, 'Kandy'),\n  (3, 'Nethmi', 23, 'Galle'),\n  (4, 'Ashan', 22, 'Matara');",
+      "hint": "<code>INSERT INTO Students VALUES (…), (…), (…);</code>",
+      "explain": "A multi-row INSERT is faster and tidier than separate statements."
+    }
+  ]
+}

@@ -15,10 +15,34 @@
           "summary": "Entities, attributes, relationships, cardinality and Entity Relationship Diagrams.",
           "file": "content/lo1/s1.html",
           "activities": [
-            { "id": "lo1-s1-terms", "title": "Key database terms", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s1-terms.json" },
-            { "id": "lo1-s1-attributes", "title": "Classify the attributes: Car & Course", "type": "bucket", "points": 10, "file": "content/lo1/activities/lo1-s1-attributes.json" },
-            { "id": "lo1-s1-cardinality", "title": "Name that cardinality", "type": "match", "points": 10, "file": "content/lo1/activities/lo1-s1-cardinality.json" },
-            { "id": "lo1-s1-erd-bugs", "title": "ERD practice: Software Bug Tracking", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s1-erd-bugs.json" }
+            {
+              "id": "lo1-s1-terms",
+              "title": "Key database terms",
+              "type": "mcq",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s1-terms.json"
+            },
+            {
+              "id": "lo1-s1-attributes",
+              "title": "Classify the attributes: Car & Course",
+              "type": "bucket",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s1-attributes.json"
+            },
+            {
+              "id": "lo1-s1-cardinality",
+              "title": "Name that cardinality",
+              "type": "match",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s1-cardinality.json"
+            },
+            {
+              "id": "lo1-s1-erd-bugs",
+              "title": "ERD practice: Software Bug Tracking",
+              "type": "selfcheck",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s1-erd-bugs.json"
+            }
           ]
         },
         {
@@ -27,9 +51,27 @@
           "summary": "The six-step process for turning an ERD into tables with primary and foreign keys.",
           "file": "content/lo1/s2.html",
           "activities": [
-            { "id": "lo1-s2-steps", "title": "Order the six mapping steps", "type": "order", "points": 5, "file": "content/lo1/activities/lo1-s2-steps.json" },
-            { "id": "lo1-s2-mapping", "title": "Where does the key go?", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s2-mapping.json" },
-            { "id": "lo1-s2-grant", "title": "Schema practice: University Research Grants", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s2-grant.json" }
+            {
+              "id": "lo1-s2-steps",
+              "title": "Order the six mapping steps",
+              "type": "order",
+              "points": 5,
+              "file": "content/lo1/activities/lo1-s2-steps.json"
+            },
+            {
+              "id": "lo1-s2-mapping",
+              "title": "Where does the key go?",
+              "type": "mcq",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s2-mapping.json"
+            },
+            {
+              "id": "lo1-s2-grant",
+              "title": "Schema practice: University Research Grants",
+              "type": "selfcheck",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s2-grant.json"
+            }
           ]
         },
         {
@@ -38,36 +80,175 @@
           "summary": "Remove redundancy and anomalies by eliminating repeating groups, partial and transitive dependencies.",
           "file": "content/lo1/s3.html",
           "activities": [
-            { "id": "lo1-s3-concepts", "title": "Normal forms quiz", "type": "mcq", "points": 10, "file": "content/lo1/activities/lo1-s3-concepts.json" },
-            { "id": "lo1-s3-dependencies", "title": "Spot the dependency", "type": "spot", "points": 10, "file": "content/lo1/activities/lo1-s3-dependencies.json" },
-            { "id": "lo1-s3-normalize", "title": "Normalize EMP_PROJECT to 3NF", "type": "selfcheck", "points": 10, "file": "content/lo1/activities/lo1-s3-normalize.json" }
+            {
+              "id": "lo1-s3-concepts",
+              "title": "Normal forms quiz",
+              "type": "mcq",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s3-concepts.json"
+            },
+            {
+              "id": "lo1-s3-dependencies",
+              "title": "Spot the dependency",
+              "type": "spot",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s3-dependencies.json"
+            },
+            {
+              "id": "lo1-s3-normalize",
+              "title": "Normalize EMP_PROJECT to 3NF",
+              "type": "selfcheck",
+              "points": 10,
+              "file": "content/lo1/activities/lo1-s3-normalize.json"
+            }
           ]
         }
       ],
       "final": [
-        { "id": "lo1-final", "title": "LO1 final quiz", "type": "mcq", "points": 20, "file": "content/lo1/activities/lo1-final.json" }
+        {
+          "id": "lo1-final",
+          "title": "LO1 final quiz",
+          "type": "mcq",
+          "points": 20,
+          "file": "content/lo1/activities/lo1-final.json"
+        }
       ]
     },
     {
-      "id": "lo2", "code": "LO2", "available": false,
+      "id": "lo2",
+      "code": "LO2",
+      "available": true,
       "title": "Develop a relational database system",
-      "summary": "Build a fully functional relational database with SQL Server: DDL, DML, queries, joins, constraints and security."
+      "summary": "Build a fully functional relational database with SQL Server: DDL, DML, queries, joins, constraints and security.",
+      "sessions": [
+        {
+          "id": "lo2-s1",
+          "title": "SQL Server & Basic Database Operations",
+          "summary": "SQL Server and SSMS, SQL command categories, creating databases and tables, INSERT and SELECT (DISTINCT, ORDER BY, TOP) and comments.",
+          "file": "content/lo2/s1.html",
+          "activities": [
+            {
+              "id": "lo2-s1-basics",
+              "title": "SQL Server basics quiz",
+              "type": "mcq",
+              "points": 10,
+              "file": "content/lo2/activities/lo2-s1-basics.json"
+            },
+            {
+              "id": "lo2-s1-categories",
+              "title": "DDL, DML, DQL or DCL?",
+              "type": "bucket",
+              "points": 10,
+              "file": "content/lo2/activities/lo2-s1-categories.json"
+            },
+            {
+              "id": "lo2-s1-ssms",
+              "title": "Create a database in SSMS: put the steps in order",
+              "type": "order",
+              "points": 5,
+              "file": "content/lo2/activities/lo2-s1-ssms.json"
+            },
+            {
+              "id": "lo2-s1-databases",
+              "title": "SQL practice: create, rename and drop databases",
+              "type": "sql",
+              "points": 10,
+              "file": "content/lo2/activities/lo2-s1-databases.json"
+            },
+            {
+              "id": "lo2-s1-tables",
+              "title": "SQL practice: build and fill the Students table",
+              "type": "sql",
+              "points": 15,
+              "file": "content/lo2/activities/lo2-s1-tables.json"
+            },
+            {
+              "id": "lo2-s1-select",
+              "title": "SQL practice: query the Students table",
+              "type": "sql",
+              "points": 20,
+              "file": "content/lo2/activities/lo2-s1-select.json"
+            },
+            {
+              "id": "lo2-s1-projects",
+              "title": "Mini projects: HR_System & Sales_2025",
+              "type": "sql",
+              "points": 15,
+              "file": "content/lo2/activities/lo2-s1-projects.json"
+            }
+          ]
+        }
+      ],
+      "upcoming": [
+        {
+          "title": "Intermediate SQL Queries & Data Manipulation",
+          "summary": "WHERE, AND/OR/NOT, aggregate functions, GROUP BY, UPDATE, DELETE and LIKE."
+        },
+        {
+          "title": "Joins, Table Relationships & Security",
+          "summary": "INNER/LEFT/RIGHT/FULL JOIN, ALTER TABLE, constraints, security and maintenance."
+        }
+      ]
     },
     {
-      "id": "lo3", "code": "LO3", "available": false,
+      "id": "lo3",
+      "code": "LO3",
+      "available": false,
       "title": "Test the system",
       "summary": "Test the system against user and system requirements: testing types, test cases and best practices."
     },
     {
-      "id": "lo4", "code": "LO4", "available": false,
+      "id": "lo4",
+      "code": "LO4",
+      "available": false,
       "title": "Produce documentation",
       "summary": "Produce technical and user documentation, flowcharts and Data Flow Diagrams."
     }
   ],
   "badges": [
-    { "id": "reader", "lo": "lo1", "rule": "all-read", "icon": "📚", "name": "Bookworm", "desc": "Read all three LO1 lessons" },
-    { "id": "er", "lo": "lo1", "rule": "activity-full", "activity": "lo1-s1-attributes", "icon": "🧩", "name": "Attribute Ace", "desc": "Full marks on the attribute classifier" },
-    { "id": "norm", "lo": "lo1", "rule": "activity-full", "activity": "lo1-s3-dependencies", "icon": "🧹", "name": "Normalization Ninja", "desc": "Full marks on Spot the dependency" },
-    { "id": "lo1", "lo": "lo1", "rule": "lo-complete", "threshold": 80, "icon": "🏛️", "name": "ER Architect", "desc": "Score 80% or more across LO1" }
+    {
+      "id": "reader",
+      "lo": "lo1",
+      "rule": "all-read",
+      "icon": "📚",
+      "name": "Bookworm",
+      "desc": "Read all three LO1 lessons"
+    },
+    {
+      "id": "er",
+      "lo": "lo1",
+      "rule": "activity-full",
+      "activity": "lo1-s1-attributes",
+      "icon": "🧩",
+      "name": "Attribute Ace",
+      "desc": "Full marks on the attribute classifier"
+    },
+    {
+      "id": "norm",
+      "lo": "lo1",
+      "rule": "activity-full",
+      "activity": "lo1-s3-dependencies",
+      "icon": "🧹",
+      "name": "Normalization Ninja",
+      "desc": "Full marks on Spot the dependency"
+    },
+    {
+      "id": "lo1",
+      "lo": "lo1",
+      "rule": "lo-complete",
+      "threshold": 80,
+      "icon": "🏛️",
+      "name": "ER Architect",
+      "desc": "Score 80% or more across LO1"
+    },
+    {
+      "id": "sql1",
+      "lo": "lo2",
+      "rule": "activity-full",
+      "activity": "lo2-s1-select",
+      "icon": "🧑‍💻",
+      "name": "Query Rookie",
+      "desc": "Full marks on Query the Students table"
+    }
   ]
 }
