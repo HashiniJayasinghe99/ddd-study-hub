@@ -54,7 +54,7 @@ Points per activity must be **≤ 100** (enforced by the Firestore rules).
 
 | `sql` | `tasks: [{ prompt, solution, dataset?, db?, starter?, hint?, explain?, ordered?, shape?, log?, verify?: [sql], verifyIn?, verifyMsg?, require?/forbid?: [{ re, msg }] }]`. The student's SQL and the model `solution` both run on a fresh copy of `dataset` (from `content/datasets.json`). By default the last result tables are compared. `ordered` checks row order, `shape` checks only rows × columns, `log` compares the CREATE/RENAME/DROP DATABASE steps, and `verify` runs queries afterwards (in `verifyIn`) and compares their results. |
 
-All activities can have an `instructions` HTML string.
+All activities can have an `instructions` HTML string. Score = `round(points × correct ÷ total)`, and the best attempt is kept.
 
 ### SQL practice editor
 
@@ -64,7 +64,7 @@ Add a "Try it" box to any lesson with:
 
 ```html
 <div class="sql-try" data-dataset="students4"><pre>SELECT * FROM Students;</pre></div>
-``` Score = `round(points × correct ÷ total)`, and the best attempt is kept.
+```
 
 ## Publish on GitHub Pages
 
