@@ -112,7 +112,8 @@
           "points": 20,
           "file": "content/lo1/activities/lo1-final.json"
         }
-      ]
+      ],
+      "icon": "layers"
     },
     {
       "id": "lo2",
@@ -121,6 +122,43 @@
       "title": "Develop a relational database system",
       "summary": "Build a fully functional relational database with SQL Server: DDL, DML, queries, joins, constraints and security.",
       "sessions": [
+        {
+          "id": "lo2-setup",
+          "title": "Set up SQL Server 2025 Express & SSMS",
+          "summary": "Step-by-step, illustrated guide: install the database engine, install SSMS 22, connect, run your first query and fix common problems.",
+          "file": "content/lo2/setup.html",
+          "kind": "setup",
+          "activities": [
+            {
+              "id": "lo2-setup-steps",
+              "title": "Put the installation steps in order",
+              "type": "order",
+              "points": 5,
+              "file": "content/lo2/activities/lo2-setup-steps.json"
+            },
+            {
+              "id": "lo2-setup-connect",
+              "title": "Connect & troubleshoot quiz",
+              "type": "mcq",
+              "points": 10,
+              "file": "content/lo2/activities/lo2-setup-connect.json"
+            },
+            {
+              "id": "lo2-setup-fix",
+              "title": "Match the error to the fix",
+              "type": "match",
+              "points": 10,
+              "file": "content/lo2/activities/lo2-setup-fix.json"
+            },
+            {
+              "id": "lo2-setup-check",
+              "title": "Prove your setup works",
+              "type": "selfcheck",
+              "points": 5,
+              "file": "content/lo2/activities/lo2-setup-check.json"
+            }
+          ]
+        },
         {
           "id": "lo2-s1",
           "title": "SQL Server & Basic Database Operations",
@@ -188,47 +226,69 @@
           "title": "Joins, Table Relationships & Security",
           "summary": "INNER/LEFT/RIGHT/FULL JOIN, ALTER TABLE, constraints, security and maintenance."
         }
-      ]
+      ],
+      "icon": "database"
     },
     {
       "id": "lo3",
       "code": "LO3",
       "available": false,
       "title": "Test the system",
-      "summary": "Test the system against user and system requirements: testing types, test cases and best practices."
+      "summary": "Test the system against user and system requirements: testing types, test cases and best practices.",
+      "icon": "check-circle"
     },
     {
       "id": "lo4",
       "code": "LO4",
       "available": false,
       "title": "Produce documentation",
-      "summary": "Produce technical and user documentation, flowcharts and Data Flow Diagrams."
+      "summary": "Produce technical and user documentation, flowcharts and Data Flow Diagrams.",
+      "icon": "book"
     }
   ],
-  "badges": [
+  "achievements": [
+    {
+      "id": "first-steps",
+      "rule": "attempts",
+      "goal": 1,
+      "icon": "rocket",
+      "tier": "bronze",
+      "name": "First Steps",
+      "desc": "Complete your first activity"
+    },
+    {
+      "id": "first-lesson",
+      "rule": "lessons",
+      "goal": 1,
+      "icon": "book",
+      "tier": "bronze",
+      "name": "Page Turner",
+      "desc": "Read your first lesson to the end"
+    },
     {
       "id": "reader",
       "lo": "lo1",
       "rule": "all-read",
-      "icon": "📚",
+      "icon": "graduation",
+      "tier": "silver",
       "name": "Bookworm",
       "desc": "Read all three LO1 lessons"
     },
     {
       "id": "er",
-      "lo": "lo1",
       "rule": "activity-full",
       "activity": "lo1-s1-attributes",
-      "icon": "🧩",
+      "icon": "puzzle",
+      "tier": "bronze",
       "name": "Attribute Ace",
       "desc": "Full marks on the attribute classifier"
     },
     {
       "id": "norm",
-      "lo": "lo1",
       "rule": "activity-full",
       "activity": "lo1-s3-dependencies",
-      "icon": "🧹",
+      "icon": "broom",
+      "tier": "silver",
       "name": "Normalization Ninja",
       "desc": "Full marks on Spot the dependency"
     },
@@ -237,18 +297,111 @@
       "lo": "lo1",
       "rule": "lo-complete",
       "threshold": 80,
-      "icon": "🏛️",
+      "icon": "building",
+      "tier": "gold",
       "name": "ER Architect",
       "desc": "Score 80% or more across LO1"
     },
     {
+      "id": "setup",
+      "rule": "activity-full",
+      "activity": "lo2-setup-check",
+      "icon": "server",
+      "tier": "bronze",
+      "name": "Ready to Query",
+      "desc": "Confirm your SQL Server & SSMS setup works"
+    },
+    {
       "id": "sql1",
-      "lo": "lo2",
       "rule": "activity-full",
       "activity": "lo2-s1-select",
-      "icon": "🧑‍💻",
+      "icon": "terminal",
+      "tier": "silver",
       "name": "Query Rookie",
       "desc": "Full marks on Query the Students table"
+    },
+    {
+      "id": "scripts",
+      "rule": "type-done",
+      "type": "sql",
+      "goal": 4,
+      "icon": "code",
+      "tier": "silver",
+      "name": "Script Writer",
+      "desc": "Complete 4 SQL practice activities"
+    },
+    {
+      "id": "lo2",
+      "lo": "lo2",
+      "rule": "lo-complete",
+      "threshold": 80,
+      "icon": "database",
+      "tier": "gold",
+      "name": "SQL Developer",
+      "desc": "Score 80% or more across LO2"
+    },
+    {
+      "id": "hat-trick",
+      "rule": "perfect",
+      "goal": 3,
+      "icon": "target",
+      "tier": "bronze",
+      "name": "Hat-trick",
+      "desc": "Get full marks on 3 activities"
+    },
+    {
+      "id": "perfectionist",
+      "rule": "perfect",
+      "goal": 10,
+      "icon": "star",
+      "tier": "gold",
+      "name": "Perfectionist",
+      "desc": "Get full marks on 10 activities"
+    },
+    {
+      "id": "streak3",
+      "rule": "streak",
+      "goal": 3,
+      "icon": "flame",
+      "tier": "bronze",
+      "name": "On a Roll",
+      "desc": "Study 3 days in a row"
+    },
+    {
+      "id": "streak7",
+      "rule": "streak",
+      "goal": 7,
+      "icon": "flame",
+      "tier": "gold",
+      "name": "Unstoppable",
+      "desc": "Study 7 days in a row"
+    },
+    {
+      "id": "persist",
+      "rule": "attempts",
+      "goal": 25,
+      "icon": "refresh",
+      "tier": "silver",
+      "name": "Never Give Up",
+      "desc": "Make 25 activity attempts"
+    },
+    {
+      "id": "lvl5",
+      "rule": "level",
+      "goal": 5,
+      "icon": "zap",
+      "tier": "silver",
+      "name": "Rising Star",
+      "desc": "Reach level 5"
+    },
+    {
+      "id": "lvl10",
+      "rule": "level",
+      "goal": 10,
+      "icon": "crown",
+      "tier": "gold",
+      "name": "Data Architect",
+      "desc": "Reach level 10"
     }
   ]
 }

@@ -34,7 +34,7 @@ service cloud.firestore {
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(
              ['name', 'email', 'fullName', 'regNo', 'classCode', 'enrolledAt',
-              'totalScore', 'read', 'updatedAt'])
+              'totalScore', 'read', 'activeDays', 'updatedAt'])
         // enrolment: the class code can only be set/changed to an ACTIVE class
         && (!('classCode' in request.resource.data)
             || (resource != null && resource.data.get('classCode', null) == request.resource.data.classCode)
@@ -44,7 +44,10 @@ service cloud.firestore {
         && (!('totalScore' in request.resource.data)
             || (request.resource.data.totalScore is number
                 && request.resource.data.totalScore >= 0
-                && request.resource.data.totalScore <= 5000));
+                && request.resource.data.totalScore <= 5000))
+        // study days for streaks: a short list of "YYYY-MM-DD" strings
+        && (!('activeDays' in request.resource.data)
+            || (request.resource.data.activeDays is list && request.resource.data.activeDays.size() <= 120));
 
       // Lecturer can remove a student (e.g. enrolled in the wrong class).
       allow delete: if isAdmin();
@@ -68,6 +71,23 @@ service cloud.firestore {
     // Lecturer page reads every student's progress in one query.
     match /{path=**}/progress/{activityId} {
       allow read: if isAdmin();
+    }
+
+    // ---------- Class leaderboard (opt-in) ----------
+    // A student appears only if they joined. Classmates (same classCode) can read it.
+    match /leaderboard/{uid} {
+      function myClass() {
+        return get(/databases/$(db)/documents/users/$(request.auth.uid)).data.get('classCode', null);
+      }
+      allow read: if isAdmin() || (signedIn() && myClass() != null && resource.data.classCode == myClass());
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['classCode', 'displayName', 'xp', 'level', 'updatedAt'])
+        && myClass() != null
+        && request.resource.data.classCode == myClass()
+        && shortString(request.resource.data.displayName, 40)
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 50000
+        && request.resource.data.level is int && request.resource.data.level >= 1 && request.resource.data.level <= 100;
+      allow delete: if isOwner(uid) || isAdmin();
     }
 
     match /admins/{uid} {

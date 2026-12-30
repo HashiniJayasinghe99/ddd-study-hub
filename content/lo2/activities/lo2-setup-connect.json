@@ -1,0 +1,117 @@
+{
+  "type": "mcq",
+  "instructions": "<p>Check that you know how to install SQL Server, connect to it with SSMS and sort out the most common problems.</p>",
+  "shuffle": true,
+  "questions": [
+    {
+      "q": "Which <strong>installation type</strong> should you pick in the SQL Server Express installer for this module?",
+      "options": [
+        "Basic",
+        "Custom",
+        "Download Media",
+        "Azure Arc"
+      ],
+      "answer": 0,
+      "explain": "<strong>Basic</strong> installs the database engine with sensible defaults. Use Custom only when you need to change features or turn on Mixed Mode during setup."
+    },
+    {
+      "q": "After a default Express install, what is the <strong>instance name</strong>?",
+      "options": [
+        "MSSQLSERVER",
+        "SQLEXPRESS",
+        "LOCALDB",
+        "SSMS"
+      ],
+      "answer": 1,
+      "explain": "Express installs a <em>named instance</em> called <code>SQLEXPRESS</code>, so you connect to <code>localhost\\SQLEXPRESS</code>."
+    },
+    {
+      "q": "Which <strong>Server name</strong> connects SSMS to the Express instance on your own computer?",
+      "options": [
+        "localhost\\SQLEXPRESS",
+        "http://localhost:1433",
+        "SQLEXPRESS.microsoft.com",
+        "C:\\Program Files\\SQLEXPRESS"
+      ],
+      "answer": 0,
+      "explain": "<code>localhost\\SQLEXPRESS</code> (or <code>.\\SQLEXPRESS</code> or <code>(local)\\SQLEXPRESS</code>) means “the SQLEXPRESS instance on this machine”. It is not a web address or a folder."
+    },
+    {
+      "q": "How is <strong>SSMS 22</strong> installed?",
+      "options": [
+        "It is included inside the SQL Server installer",
+        "Through the Visual Studio Installer, started by vs_SSMS.exe",
+        "From the Microsoft Store only",
+        "It runs in the browser and is not installed"
+      ],
+      "answer": 1,
+      "explain": "Since SSMS 21, SSMS uses the Visual Studio Installer. You download the small bootstrapper <code>vs_SSMS.exe</code> and it installs SSMS."
+    },
+    {
+      "q": "SSMS shows: <em>“The certificate chain was issued by an authority that is not trusted.”</em> What is the quickest fix on your own PC?",
+      "options": [
+        "Reinstall Windows",
+        "Tick <strong>Trust server certificate</strong> in the Connect dialog",
+        "Change the server name to MSSQLSERVER",
+        "Switch to Mixed Mode"
+      ],
+      "answer": 1,
+      "explain": "Newer SSMS versions encrypt connections by default. A local Express instance uses a self-signed certificate, so tell SSMS to trust it."
+    },
+    {
+      "q": "You get <em>“A network-related or instance-specific error occurred… error: 26”</em>. Which two things should you check first?",
+      "options": [
+        "Your Wi-Fi password and browser",
+        "The server name spelling, and that the <strong>SQL Server (SQLEXPRESS)</strong> service is running",
+        "The screen resolution and font size",
+        "Your Google account"
+      ],
+      "answer": 1,
+      "explain": "Error 26/40 means SSMS cannot find the instance: usually a typo in the server name, or the service is stopped. Check <code>services.msc</code> or SQL Server Configuration Manager."
+    },
+    {
+      "q": "Which query proves that you are connected and shows the SQL Server version and edition?",
+      "options": [
+        "SELECT @@VERSION;",
+        "SHOW VERSION;",
+        "GET SERVER INFO;",
+        "SELECT * FROM version;"
+      ],
+      "answer": 0,
+      "explain": "<code>SELECT @@VERSION;</code> returns the full version string, e.g. “Microsoft SQL Server 2025 … Express Edition”."
+    },
+    {
+      "q": "A Basic install uses <strong>Windows Authentication</strong>. What must you change before you can log in as <code>sa</code> with a password?",
+      "options": [
+        "Nothing, sa works straight away",
+        "Enable <strong>SQL Server and Windows Authentication mode</strong> (Mixed Mode), set an sa password, then restart the service",
+        "Install SSMS again",
+        "Rename the instance"
+      ],
+      "answer": 1,
+      "explain": "In SSMS: right-click the server → Properties → Security → <em>SQL Server and Windows Authentication mode</em>, enable the sa login with a strong password, and restart SQL Server."
+    },
+    {
+      "q": "The installer stops with a download error. What is a good next step?",
+      "options": [
+        "Give up and use Excel",
+        "Run it as administrator again and choose <strong>Download Media</strong>, then install from the downloaded files",
+        "Delete the System32 folder",
+        "Choose Custom and untick everything"
+      ],
+      "answer": 1,
+      "explain": "Download Media saves the full installation files first, which avoids most network problems. Running as administrator and installing Windows updates also helps."
+    },
+    {
+      "q": "You use a Mac. What is the most practical way to follow the SQL labs at home?",
+      "options": [
+        "Install SQL Server for macOS from the App Store",
+        "Run SQL Server in a Docker container and use VS Code with the MSSQL extension (or use a lab PC)",
+        "Use SSMS for Mac",
+        "SQL is impossible on a Mac"
+      ],
+      "answer": 1,
+      "explain": "SQL Server has no native macOS version and SSMS is Windows-only. Docker plus VS Code's MSSQL extension works, or use the college lab PCs and this site's practice editor."
+    }
+  ]
+}

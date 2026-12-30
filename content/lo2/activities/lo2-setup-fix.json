@@ -1,0 +1,44 @@
+{
+  "type": "match",
+  "instructions": "<p>Each message below appears while setting up or connecting. Choose the fix that solves it.</p>",
+  "choices": [
+    "Tick Trust server certificate",
+    "Check the server name and start the SQLEXPRESS service",
+    "Enable Mixed Mode and set the sa password",
+    "Run as administrator / use Download Media",
+    "Refresh Object Explorer",
+    "Install the SQL Server engine first"
+  ],
+  "pairs": [
+    {
+      "left": "<em>“The certificate chain was issued by an authority that is not trusted.”</em>",
+      "right": "Tick Trust server certificate",
+      "explain": "The local instance uses a self-signed certificate. Trust it (or set Encryption to Optional)."
+    },
+    {
+      "left": "<em>“A network-related or instance-specific error occurred while establishing a connection to SQL Server… (error: 26)”</em>",
+      "right": "Check the server name and start the SQLEXPRESS service",
+      "explain": "SSMS can't find the instance. Use <code>localhost\\SQLEXPRESS</code> and make sure the service is <em>Running</em>."
+    },
+    {
+      "left": "<em>“Login failed for user 'sa'. (Error 18456)”</em> after a Basic install",
+      "right": "Enable Mixed Mode and set the sa password",
+      "explain": "Basic installs use Windows Authentication only. Turn on Mixed Mode, enable sa and restart the service, or just use Windows Authentication."
+    },
+    {
+      "left": "The installer shows <em>“Oops… unable to download the required installation package”</em>",
+      "right": "Run as administrator / use Download Media",
+      "explain": "Download the media first, then install from it. Running as administrator avoids permission problems."
+    },
+    {
+      "left": "You ran <code>CREATE DATABASE SetupTest;</code> successfully but it is not shown under <strong>Databases</strong>",
+      "right": "Refresh Object Explorer",
+      "explain": "Object Explorer doesn't update by itself. Right-click Databases → Refresh."
+    },
+    {
+      "left": "SSMS opens, but the <strong>Server name</strong> list is empty and nothing on your PC will connect",
+      "right": "Install the SQL Server engine first",
+      "explain": "SSMS is only the client. Without the SQL Server engine there is no instance to connect to."
+    }
+  ]
+}

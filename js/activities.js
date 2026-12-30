@@ -4,13 +4,13 @@
 // Types: mcq · bucket · match · order · spot · selfcheck
 
 export const TYPE_INFO = {
-  mcq: { icon: '❓', label: 'Quiz' },
-  bucket: { icon: '🗂️', label: 'Sort into groups' },
-  match: { icon: '🔗', label: 'Matching' },
-  order: { icon: '↕️', label: 'Put in order' },
-  spot: { icon: '🔍', label: 'Spot the attributes' },
-  selfcheck: { icon: '✍️', label: 'Practice + self-check' },
-  sql: { icon: '🧑‍💻', label: 'SQL practice' },
+  mcq: { icon: 'quiz', label: 'Quiz' },
+  bucket: { icon: 'sort', label: 'Sort into groups' },
+  match: { icon: 'link', label: 'Matching' },
+  order: { icon: 'order', label: 'Put in order' },
+  spot: { icon: 'search', label: 'Spot the attributes' },
+  selfcheck: { icon: 'pen', label: 'Practice + self-check' },
+  sql: { icon: 'terminal', label: 'SQL practice' },
 };
 
 export function renderActivity(root, def, ctx) {

@@ -17,19 +17,22 @@ Then open <http://localhost:8080>.
 
 ```
 ddd-site/
-├── index.html                 single page app (hash routes: #/lo/lo1, #/lesson/lo1-s1, #/activity/…, #/dashboard)
+├── index.html                 single page app (hash routes: #/lo/lo1, #/lesson/lo1-s1, #/activity/…, #/dashboard, #/leaderboard, #/admin)
 ├── css/style.css              all styles (light + dark theme)
 ├── js/
 │   ├── app.js                 router and views
-│   ├── activities.js          activity engines (mcq, bucket, match, order, spot, selfcheck)
+│   ├── activities.js          activity engines (mcq, bucket, match, order, spot, selfcheck, sql)
+│   ├── game.js                XP, levels, streaks, achievements, celebrations
+│   ├── icons.js               inline SVG icon set
+│   ├── sqlsim.js              in-browser SQL Server practice engine
 │   ├── store.js               progress (localStorage, synced to Firestore when signed in)
 │   ├── firebase.js            Google sign-in + Firestore sync
 │   └── firebase-config.js     ← paste your Firebase config here
 ├── content/
-│   ├── course.json            LOs, sessions, activities, points, badges
-│   └── lo1/
-│       ├── s1.html s2.html s3.html     lesson pages (HTML fragments)
-│       └── activities/*.json           one file per activity
+│   ├── course.json            LOs, sessions, activities, points, achievements
+│   ├── datasets.json          starting tables for SQL activities
+│   ├── lo1/                   s1–s3 lessons + activities/*.json
+│   └── lo2/                   setup.html (SQL Server setup guide), s1.html + activities/*.json
 └── firestore.rules            security rules to paste into Firebase
 ```
 
@@ -66,6 +69,18 @@ Add a "Try it" box to any lesson with:
 <div class="sql-try" data-dataset="students4"><pre>SELECT * FROM Students;</pre></div>
 ```
 
+## Gamification
+
+Everything is calculated from the student's progress, so it syncs with their scores automatically.
+
+- **XP:** 10 XP per activity point (best attempt), 50 XP per lesson read to the end, and a 25 XP bonus for full marks on an activity. The values are in `XP` at the top of `js/game.js`.
+- **Levels:** 12 named levels (Newcomer → Legend) in `LEVELS` in `js/game.js`; after the last one, every 900 XP adds a level.
+- **Streaks:** a day counts when the student reads a lesson or submits an activity. The dates are saved as `activeDays` on their user document.
+- **Achievements:** listed in `course.json → achievements`. Each one has `{ id, name, desc, icon, tier: bronze|silver|gold, rule, … }`. Rules: `activity-full` (`activity`), `all-read` (`lo`), `lo-complete` (`lo`, `threshold` %), `lessons`/`attempts`/`perfect` (`goal`), `type-done` (`type`, `goal`), `streak` (`goal` days), `level` (`goal`). Icon names are the keys in `js/icons.js`.
+- **Leaderboard:** opt-in and off by default. A student who joins chooses a display name. Classmates in the **same class code** can see that name, level and XP, but never registration numbers, emails or per-activity scores. Students can leave at any time. Entries live in `leaderboard/{uid}`.
+
+Sessions with `"kind": "setup"` (the SQL Server setup guide) are shown as an unnumbered "Setup guide" before Session 1. On the Lecturer page their columns are labelled `S0.n`.
+
 ## Publish on GitHub Pages
 
 1. Create a repository (e.g. `ddd-study-hub`) and push the **contents** of `ddd-site/` to the `main` branch root.
@@ -99,7 +114,7 @@ Until this is done the site runs in **offline mode**: scores are kept in each st
 3. Their name and registration number can be edited later under **My progress → My profile**.
 4. Scores save to their account and follow them to any device. Points earned before signing in on that browser are carried over.
 
-**What the security rules enforce:** students can only see and write their own data. They cannot list class codes, cannot join a closed or non-existent class, cannot save scores until enrolled, and cannot save more than an activity's maximum. On shared lab PCs, a student's progress is wiped from the browser when they sign out.
+**What the security rules enforce:** students can only see and write their own data (plus the opt-in leaderboard entries of their own class). They cannot list class codes, cannot join a closed or non-existent class, cannot save scores until enrolled, and cannot save more than an activity's maximum. On shared lab PCs, a student's progress is wiped from the browser when they sign out.
 
 ## Testing locally with the Firebase emulators (optional)
 
@@ -107,6 +122,12 @@ You can try sign-in, enrolment and the lecturer page without touching your live 
 
 ```powershell
 firebase emulators:start --only auth,firestore --project demo-ddd
+```
+
+If the Firestore emulator stops straight away with exit code `3221225786`, start it directly with Java in one window, and start the auth emulator with `firebase emulators:start --only auth --project demo-ddd` in another:
+
+```powershell
+java -jar $env:USERPROFILE\.cache\firebase\emulators\cloud-firestore-emulator-v1.22.0.jar --host 127.0.0.1 --port 8081 --rules ddd-site\firestore.rules
 ```
 
 Then open <http://localhost:8080/?emulator=1>. The emulator shows a fake Google sign-in where you can type any name and email. To make a test account a lecturer, add `admins/<uid>` in the emulator UI at <http://127.0.0.1:4000/firestore>. Emulator data disappears when you stop it.

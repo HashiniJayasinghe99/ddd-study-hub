@@ -24,12 +24,13 @@
         <span><strong>DDD</strong> Study Hub</span>
       </a>
       <nav class="topnav" aria-label="Main">
-        <a href="#/" data-nav="home">Modules</a>
-        <a href="#/dashboard" data-nav="dashboard">My progress</a>
+        <a href="#/" data-nav="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Learn</span></a>
+        <a href="#/dashboard" data-nav="dashboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Progress</span></a>
+        <a href="#/leaderboard" data-nav="leaderboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4"/><path d="M16 6h4a3 3 0 0 1-4 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M9 17h6v4H9z"/></svg><span>Leaderboard</span></a>
       </nav>
       <div class="topbar-actions">
-        <span class="score-pill" id="score-pill" title="Your total score">0 pts</span>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+        <div class="player-chip" id="player-chip"></div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
         <div id="auth-slot"></div>
       </div>
     </div>
@@ -40,7 +41,7 @@
   </main>
 
   <footer class="footer">
-    <p>Database Design &amp; Development · Interactive study hub</p>
+    <p>Database Design &amp; Development · Interactive study hub · Learn, practise, level up</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

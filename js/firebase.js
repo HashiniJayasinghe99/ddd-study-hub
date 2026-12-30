@@ -22,6 +22,7 @@ let user = null;
 let profile = null;   // users/{uid} document data
 let admin = false;
 let ready = false;
+let board = null;     // this student's leaderboard/{uid} entry, or null when not joined
 const listeners = new Set();
 
 export const currentUser = () => user;
@@ -46,12 +47,15 @@ export async function init() {
     if (useEmulator) {
       fa.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
       fs.connectFirestoreEmulator(db, '127.0.0.1', 8081);
+      // Emulator-only test hook (never present on the live site).
+      window.__dddEmu = { auth, fa };
     }
     fa.onAuthStateChanged(auth, async (u) => {
       ready = false;
       user = u;
       profile = null;
       admin = false;
+      board = null;
       store.attachRemote(null);
       // Shared computers: never let one student's saved progress leak into another account.
       // Progress that belongs to an account is cleared on sign-out (it is safe in the cloud).
@@ -61,7 +65,10 @@ export async function init() {
           admin = (await fs.getDoc(fs.doc(db, 'admins', u.uid))).exists();
           const snap = await fs.getDoc(userDoc());
           profile = snap.exists() ? snap.data() : null;
-          if (profile?.classCode) await startSync();
+          if (profile?.classCode) {
+            await startSync();
+            board = await loadBoardEntry();
+          }
         } catch (e) { console.warn('Could not load profile', e); }
       }
       ready = true;
@@ -94,6 +101,9 @@ const remote = {
   async markRead(sessionId) {
     await fs.setDoc(userDoc(), { read: { [sessionId]: true }, updatedAt: fs.serverTimestamp() }, { merge: true });
   },
+  async saveDays(days) {
+    await fs.setDoc(userDoc(), { activeDays: days, updatedAt: fs.serverTimestamp() }, { merge: true });
+  },
 };
 
 // Pull cloud progress, merge with this browser's, then push anything better that only exists locally.
@@ -104,9 +114,12 @@ async function startSync() {
     const x = d.data();
     cloud[d.id] = { best: x.best, max: x.max, attempts: x.attempts || 0, last: x.last?.toMillis?.() || 0 };
   });
-  store.mergeFrom(cloud, profile?.read || {});
+  const cloudDays = Array.isArray(profile?.activeDays) ? profile.activeDays : [];
+  store.mergeFrom(cloud, profile?.read || {}, cloudDays);
   store.setOwner(user.uid);
   store.attachRemote(remote);
+  const days = store.activeDays();
+  if (days.length !== cloudDays.length || days.some((d) => !cloudDays.includes(d))) await remote.saveDays(days);
   for (const [id, r] of Object.entries(store.allResults())) {
     if (!cloud[id] || cloud[id].best < r.best || cloud[id].attempts < r.attempts) {
       await remote.saveResult(id, r, store.totalScore());
@@ -193,5 +206,53 @@ export async function loadClassData() {
 export async function removeStudent(uid) {
   const prog = await fs.getDocs(fs.collection(db, 'users', uid, 'progress'));
   await Promise.all(prog.docs.map((d) => fs.deleteDoc(d.ref)));
+  await fs.deleteDoc(fs.doc(db, 'leaderboard', uid)).catch(() => {});
   await fs.deleteDoc(fs.doc(db, 'users', uid));
+}
+
+/* ---------- Class leaderboard (opt-in) ---------- */
+// leaderboard/{uid} = { classCode, displayName, xp, level, updatedAt }.
+// Only classmates (same classCode) can read it, and only students who joined appear on it.
+const boardDoc = () => fs.doc(db, 'leaderboard', user.uid);
+
+async function loadBoardEntry() {
+  try {
+    const d = await fs.getDoc(boardDoc());
+    return d.exists() ? d.data() : null;
+  } catch { return null; }
+}
+
+export const boardEntry = () => board;
+export const canUseBoard = () => !!(enabled && user && profile?.classCode);
+
+export function defaultDisplayName() {
+  const full = String(profile?.fullName || user?.displayName || '').trim().split(/\s+/).filter(Boolean);
+  if (!full.length) return 'Student';
+  return full.length > 1 ? `${full[0]} ${full[full.length - 1][0]}.` : full[0];
+}
+
+export async function joinBoard(displayName, xp, level) {
+  const name = String(displayName || '').trim().slice(0, 40);
+  if (!name) throw new Error('Choose a display name.');
+  const data = { classCode: profile.classCode, displayName: name, xp, level, updatedAt: fs.serverTimestamp() };
+  await fs.setDoc(boardDoc(), data);
+  board = data;
+}
+
+export async function leaveBoard() {
+  await fs.deleteDoc(boardDoc());
+  board = null;
+}
+
+/** Keep the student's leaderboard XP current (no-op if they have not joined). */
+export async function updateBoard(xp, level) {
+  if (!board || !canUseBoard() || (board.xp === xp && board.level === level)) return;
+  board = { ...board, xp, level };
+  await fs.setDoc(boardDoc(), { classCode: profile.classCode, displayName: board.displayName, xp, level, updatedAt: fs.serverTimestamp() });
+}
+
+export async function listBoard() {
+  const q = fs.query(fs.collection(db, 'leaderboard'), fs.where('classCode', '==', profile.classCode));
+  const snap = await fs.getDocs(q);
+  return snap.docs.map((d) => ({ uid: d.id, ...d.data() })).sort((a, b) => b.xp - a.xp || a.displayName.localeCompare(b.displayName));
 }

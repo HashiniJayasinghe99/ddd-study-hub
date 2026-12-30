@@ -1,0 +1,15 @@
+{
+  "type": "order",
+  "instructions": "<p>Put the whole setup in the right order, from checking your computer to running your first query. Drag the steps, or use the arrow buttons.</p>",
+  "items": [
+    "Check your PC: Windows 10/11 (64-bit), administrator rights and about 6 GB of free disk space",
+    "Download the SQL Server 2025 Express installer (SQL2025-SSEI-Expr.exe) from Microsoft's SQL Server downloads page",
+    "Right-click the installer → Run as administrator, then choose the Basic installation type",
+    "Accept the licence terms, keep the default install location and click Install",
+    "On the completion screen, note the instance name SQLEXPRESS and close the installer",
+    "Download vs_SSMS.exe and install SQL Server Management Studio 22 through the Visual Studio Installer",
+    "Open SSMS and connect to localhost\\SQLEXPRESS with Windows Authentication (tick Trust server certificate)",
+    "Click New Query, run SELECT @@VERSION; and check that the result mentions Express Edition"
+  ],
+  "explain": "<p>Engine first, then the tool, then connect and test. SSMS is only a client: it has nothing to connect to until the SQL Server engine (the <code>SQLEXPRESS</code> instance) is installed and running.</p>"
+}

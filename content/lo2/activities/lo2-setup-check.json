@@ -1,0 +1,17 @@
+{
+  "type": "selfcheck",
+  "instructions": "<p>Do this on your own PC or a lab PC with SQL Server and SSMS installed. Then reveal the expected results and tick every point you achieved. Keep the screenshots: they are useful evidence for your coursework.</p>",
+  "scenario": "<p><strong>Prove your setup works.</strong> In SSMS, connect to <code>localhost\\SQLEXPRESS</code>, click <strong>New Query</strong> and run this script one block at a time:</p><pre><code>SELECT @@VERSION;          -- 1. which version and edition?\nSELECT @@SERVERNAME;       -- 2. what is your server called?\n\nCREATE DATABASE SetupTest; -- 3. create a test database\nGO\nUSE SetupTest;\nCREATE TABLE Hello (Id INT PRIMARY KEY, Msg NVARCHAR(50));\nINSERT INTO Hello VALUES (1, N'SQL Server is ready!');\nSELECT * FROM Hello;       -- 4. read it back\n\nUSE master;\nDROP DATABASE SetupTest;   -- 5. tidy up</code></pre><p>Take a screenshot after steps 1 and 4.</p>",
+  "hint": "<ul><li>Can't connect? Check the server name, tick <em>Trust server certificate</em>, and make sure the SQL Server (SQLEXPRESS) service is running.</li><li>Select just the lines you want and press <kbd>F5</kbd> to run only those.</li><li>If <code>DROP DATABASE</code> says the database is in use, make sure you ran <code>USE master;</code> first.</li></ul>",
+  "model": "<ol><li><code>@@VERSION</code> returns one row like <em>Microsoft SQL Server 2025 (RTM) … Express Edition (64-bit) on Windows …</em></li><li><code>@@SERVERNAME</code> returns <em>YOUR-PC-NAME\\SQLEXPRESS</em>.</li><li>The Messages tab shows <em>Commands completed successfully.</em> After <strong>Refresh</strong>, SetupTest appears under Databases.</li><li>The Results tab shows one row: <code>1 | SQL Server is ready!</code></li><li>SetupTest disappears from Object Explorer after Refresh.</li></ol>",
+  "checklist": [
+    "SQL Server 2025 Express (or another recent version) is installed",
+    "SSMS opens and connects to localhost\\SQLEXPRESS",
+    "SELECT @@VERSION; shows the version and edition",
+    "SELECT @@SERVERNAME; shows my PC name with \\SQLEXPRESS",
+    "I created SetupTest and saw it in Object Explorer after refreshing",
+    "I inserted and selected the Hello row",
+    "I dropped SetupTest without an error",
+    "I saved screenshots of my results"
+  ]
+}
